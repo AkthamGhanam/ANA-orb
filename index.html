@@ -4321,7 +4321,8 @@
         function inventarioParaServidor() {
             return {
                 companies: [{
-                    name_company: empresa.nombre,
+                    // Siempre presente: sin nombre guardado iría sin esta clave y el servidor rechaza el inventario (400)
+                    name_company: empresa.nombre || '',
                     sector: empresa.sector || '',
                     details: { description: unirFrases(empresa.sector, empresa.productos), employees_count: '', location: empresa.ubicacion || '' },
                     inventory: inventario.productos
