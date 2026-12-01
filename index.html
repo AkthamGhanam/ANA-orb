@@ -2712,9 +2712,26 @@
             notificar('ok', `${nombreIA()} agendó ${detalle} en el calendario.`);
         }
 
+        // Eventos que ANA ya borró en el servidor: solo se quitan de la vista (no se vuelve a llamar a delete_event)
+        function quitarEventosBorradosPorAna(ids) {
+            const borrar = new Set(ids.map((x) => String(x && typeof x === 'object' ? x.id : x)).filter((x) => x && x !== 'undefined'));
+            if (!borrar.size) return;
+            const antes = eventos.length;
+            eventos = eventos.filter((e) => !borrar.has(String(e.id)));
+            const quitados = antes - eventos.length;
+            if (!quitados) return;
+            guardar('ana_eventos', eventos);
+            renderCalendario();
+            revisarRecordatorios();
+            traerResumen();
+            notificar('info', `${nombreIA()} quitó ${quitados === 1 ? 'un evento' : quitados + ' eventos'} del calendario.`);
+        }
+
         // Decide qué agendar a partir de la respuesta del modelo y del mensaje del usuario
         function procesarEventosDeRespuesta(dataResponse, textoUsuario, textoRespuesta) {
             const delServidor = dataResponse.eventos ?? dataResponse.calendar_events ?? dataResponse.calendario ?? dataResponse.events;
+            const eliminados = dataResponse.eliminados ?? dataResponse.eventos_eliminados;
+            if (SESION && Array.isArray(eliminados)) quitarEventosBorradosPorAna(eliminados);
 
             if (SESION) {
                 // Con login el calendario vive en el servidor y es el servidor quien agenda lo que pide el usuario.
