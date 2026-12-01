@@ -875,6 +875,13 @@
         .logo-canal { width: 1.85rem; height: 1.85rem; border-radius: 0.55rem; display: inline-flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; }
         .logo-canal svg { width: 1.05rem; height: 1.05rem; }
         .logo-ig { background: linear-gradient(45deg, #f58529, #dd2a7b 55%, #8134af); }
+        .logo-kiosko { background: var(--noche); color: var(--menta); }
+        .kiosko-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.75rem 1rem; }
+        .kiosko-campos textarea.input { min-height: 4.2rem; }
+        .kiosko-pie { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+        .kiosko-botones { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .kiosko-botones a.btn-secundario { text-decoration: none; }
+        @media (max-width: 30rem) { #kioskoActualizado { display: none; } } /* en celulares no cabe junto al estado */
 
         .webhook-fila { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
         .webhook-fila .label { margin-bottom: 0.15rem; }
@@ -2082,6 +2089,68 @@
                     </div>
                 </div>
             </section>
+
+        <!-- Kiosko de autoservicio -->
+            <section class="card" id="canal-kiosko" style="flex-shrink: 0;" data-anim>
+                <div class="card-head">
+                    <div class="card-title">
+                        <span class="logo-canal logo-kiosko"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 16v5m-4 0h8M9.5 7.5h5m-5 3.5h5"/></svg></span>
+                        Kiosko
+                        <span id="kioskoEstado" class="pill off"><span class="punto"></span>Sin pedidos</span>
+                    </div>
+                    <div class="canal-head-extra">
+                        <span class="card-sub" id="kioskoActualizado"></span>
+                        <button class="btn-icon" id="kioskoRefrescar" title="Actualizar ahora">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 9A7 7 0 0118.4 9M18.4 15A7 7 0 015.6 15"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="seccion">
+                    <div class="webhook-fila">
+                        <div class="min-w-0">
+                            <span class="label">Pantalla de autoservicio</span>
+                            <p class="ayuda">Ábrelo en la pantalla de tu local e inicia sesión con esta misma cuenta: <span data-nombre-ia>ANA</span> atiende ahí con la información y el inventario de tu empresa.</p>
+                        </div>
+                        <div class="kiosko-botones">
+                            <button type="button" class="btn-secundario" id="kioskoCopiar">
+                                <svg class="icono-boton" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 8V6a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2h-2M6 8h8a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8a2 2 0 012-2z"/></svg>
+                                Copiar enlace
+                            </button>
+                            <a class="btn-secundario" id="kioskoAbrir" target="_blank" rel="noopener">
+                                <svg class="icono-boton" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5l-8 8M10 7H6a1 1 0 00-1 1v10a1 1 0 001 1h10a1 1 0 001-1v-4"/></svg>
+                                Abrir kiosko
+                            </a>
+                        </div>
+                    </div>
+
+                    <form id="kioskoForm" novalidate>
+                        <div class="kiosko-campos">
+                            <div>
+                                <label class="label" for="kioskoPago">Datos de pago <span class="texto-tenue">(salen en el comprobante)</span></label>
+                                <textarea id="kioskoPago" class="input" maxlength="500" placeholder="Ej. Pago móvil: Banco, teléfono y documento. O: Paga en caja con tu número de orden."></textarea>
+                            </div>
+                            <div>
+                                <label class="label" for="kioskoSaludo">Saludo en el kiosko <span class="texto-tenue">(opcional)</span></label>
+                                <textarea id="kioskoSaludo" class="input" maxlength="160" placeholder="Si lo dejas vacío, usa el saludo del asistente"></textarea>
+                            </div>
+                            <div>
+                                <label class="label" for="kioskoVoz">Voz <span class="texto-tenue">(opcional, ID de voz de ElevenLabs)</span></label>
+                                <input id="kioskoVoz" class="input" maxlength="60" placeholder="Si lo dejas vacío, usa la voz del kiosko">
+                            </div>
+                        </div>
+                        <div class="kiosko-pie" style="margin-top: 0.75rem;">
+                            <p class="ayuda" id="kioskoNota"></p>
+                            <button type="submit" class="btn-verde" id="kioskoGuardar">Guardar</button>
+                        </div>
+                    </form>
+
+                    <div class="kpis" id="kioskoKpis"></div>
+                    <div>
+                        <span class="label">Últimos pedidos</span>
+                        <div class="evento-feed" id="kioskoPedidos"></div>
+                    </div>
+                </div>
+            </section>
     </main>
     </div><!-- /#app -->
 
@@ -2110,8 +2179,15 @@
         //                                         details: { description, employees_count, location }, inventory: [productos] }] } (409 si ya existe)
         //   PUT    /inventario/update/<empresa> -> el mismo JSON en el cuerpo.  Producto: { id, item, category, price, stock, unit, section, description }
         //   GET    /inventario/search/<empresa> -> inventario guardado;  DELETE /inventario/delete/<empresa> -> lo borra
+        //                                         Antes de cada envío el panel lo vuelve a leer para no pisar las existencias
+        //                                         que descontó el kiosko (ver fusionarExistencias()).
         //   GET/POST /message_into         -> webhook de Instagram (se pega en Meta for Developers)
         // Rutas que el panel usa pero el servidor todavía no tiene (responden 404 y el panel lo indica):
+        //   GET  /kiosko/pedidos/<empresa> -> pedidos del kiosko de autoservicio:
+        //        { pedidos: [{ numero, fecha: "ISO", canal, lineas: [{ nombre, cantidad, unidad, moneda, subtotal }], totales: [{ moneda, monto }] }],
+        //          total, hoy: { pedidos, ventas: [{ moneda, monto }], mas_vendidos: [{ nombre, unidad, cantidad }] } }
+        //   Bloque 'kiosko' de la ficha ({ pago, saludo, voz }): el panel lo envía con /empresa; un servidor que aún no lo
+        //   conoce lo ignora y el panel lo avisa en Conexiones → Kiosko.
         //   GET  /query/send_image/images/<nombre_imagen> -> devuelve el archivo de 'images_inventory'
         //   GET  /query/metrics/instagram -> métricas reales de Instagram:
         //        { conectado: true, actualizado: "ISO", metricas: [{ etiqueta, valor, delta?: "+12% vs ayer", direccion?: "sube"|"baja" }],
@@ -2124,6 +2200,24 @@
         // deja de usarse en cuanto API_POR_DEFECTO cambie.
         const API_POR_DEFECTO = 'https://3-134-231-79.sslip.io/query'; // servidor AWS (antes ngrok)
         const limpiarUrlApi = (url) => String(url || '').trim().replace(/\/+$/, '');
+        // Kiosko de autoservicio (repositorio kiosko): se abre desde Conexiones → Kiosko. Si cambia su dirección,
+        // actualiza KIOSKO_POR_DEFECTO. Para probar otra sin tocar el código, abre la página una vez con
+        // ?kiosko=https://otra-direccion: se guarda en este navegador y deja de usarse cuando KIOSKO_POR_DEFECTO cambie.
+        const KIOSKO_POR_DEFECTO = 'https://kiosko-eta.vercel.app';
+        const KIOSKO_URL = (() => {
+            try {
+                const parametros = new URLSearchParams(location.search);
+                const desdeUrl = limpiarUrlApi(parametros.get('kiosko'));
+                if (/^https?:\/\//i.test(desdeUrl)) {
+                    localStorage.setItem('ana_kiosko_url', JSON.stringify({ url: desdeUrl, defecto: KIOSKO_POR_DEFECTO }));
+                    parametros.delete('kiosko');
+                    const resto = parametros.toString();
+                    history.replaceState(null, '', location.pathname + (resto ? `?${resto}` : '') + location.hash);
+                }
+                const guardada = JSON.parse(localStorage.getItem('ana_kiosko_url') || 'null');
+                return guardada && guardada.url && guardada.defecto === KIOSKO_POR_DEFECTO ? guardada.url : KIOSKO_POR_DEFECTO;
+            } catch (_) { return KIOSKO_POR_DEFECTO; }
+        })();
         const API_BASE = (() => {
             try {
                 const desdeUrl = limpiarUrlApi(new URLSearchParams(location.search).get('api'));
@@ -2324,6 +2418,9 @@
         // un evento con otro id todavía no llegó al servidor y se sube al volver a traer el calendario.
         let eventos = cargar('ana_eventos', []);            // [{ id, fecha: 'YYYY-MM-DD', titulo, origen: 'ana'|'manual', estado? }]
         let empresa = cargar('ana_empresa', {});            // { ...camposEmpresa, actualizado, enServidor }
+        // Configuración del kiosko de autoservicio: viaja dentro de la ficha (bloque 'kiosko'). enServidor: true si el
+        // servidor la guardó, false si todavía no conoce el bloque, null si aún no se ha enviado.
+        let kiosko = { pago: '', saludo: '', voz: '', actualizado: null, enServidor: null, ...cargar('ana_kiosko', {}) };
         // Con login, el servidor guarda todo en el espacio de la cuenta (claveServidor) y el nombre de la empresa es solo
         // el que el usuario escribe en su ficha. Una cuenta unida a una empresa por el claim empieza con ese nombre.
         if (SESION && !empresa.nombre && !SESION.empresa.startsWith('cuenta_')) empresa.nombre = SESION.empresa;
@@ -2872,7 +2969,8 @@
                     values: e.valores || '',
                     vision: e.vision || ''
                 },
-                socials: { instagram: e.instagram || '', facebook: e.facebook || '', linkedin: e.linkedin || '', whatsapp: e.whatsapp || '' }
+                socials: { instagram: e.instagram || '', facebook: e.facebook || '', linkedin: e.linkedin || '', whatsapp: e.whatsapp || '' },
+                kiosko: { pago: kiosko.pago || '', saludo: kiosko.saludo || '', voz: kiosko.voz || '' }
             };
         }
 
@@ -2892,6 +2990,7 @@
                 marcarServidor(res.status < 500);
                 if (!res.ok) throw new Error(`Error en /empresa: ${res.status}`);
                 empresa.enServidor = new Date().toISOString();
+                anotarKioskoEnServidor(await res.json().catch(() => null)); // ¿el servidor guardó el bloque del kiosko?
                 datosCambiaron();
             } catch (err) {
                 console.error('No se pudieron enviar los datos de la empresa:', err);
@@ -2930,6 +3029,11 @@
                     actualizado: ahora, enServidor: ahora
                 };
                 guardar('ana_empresa', empresa);
+                if (!kiosko.actualizado && d.kiosko && typeof d.kiosko === 'object') {
+                    kiosko = { ...kiosko, pago: texto(d.kiosko.pago), saludo: texto(d.kiosko.saludo), voz: texto(d.kiosko.voz), actualizado: ahora, enServidor: true };
+                    guardar('ana_kiosko', kiosko);
+                    renderKiosko();
+                }
                 if (!asistente.actualizado) {
                     const buscar = (mapa, valor) => Object.keys(mapa).find((k) => mapa[k].toLowerCase() === texto(valor).toLowerCase());
                     const cfg = { ...ASISTENTE_DEFECTO, nombre: texto(d.name) || ASISTENTE_DEFECTO.nombre, rol: texto(d.role),
@@ -4155,11 +4259,70 @@
             }).filter((p) => p.item);
         }
 
+        // ---------- Existencias que cambió el kiosko ----------
+        // El kiosko descuenta en el servidor lo que vende. El panel guarda el inventario completo desde su copia, así
+        // que antes de enviar (y cada tanto) vuelve a leer el del servidor y trae esas existencias. Para saber quién
+        // cambió qué se recuerda inventario.base: las existencias de cada producto la última vez que el panel y el
+        // servidor coincidieron. Por producto:
+        //   - el servidor no cambió respecto de la base        -> se conserva lo del panel (como siempre)
+        //   - cambió el servidor y aquí no se tocó              -> se toma lo del servidor (venta del kiosko)
+        //   - cambiaron los dos                                 -> a lo escrito aquí se le aplica lo vendido
+        // Solo se tocan existencias numéricas de productos que ya están en los dos lados; todo lo demás (nombres,
+        // precios, productos nuevos o borrados) sigue saliendo del panel. Con una hoja conectada manda la hoja.
+        const existenciasDe = (lista) => Object.fromEntries(lista.filter((p) => typeof p.stock === 'number' && p.id !== undefined).map((p) => [String(p.id), p.stock]));
+        const editandoInventario = () => $('invDialogo').open || !!(document.activeElement && document.activeElement.classList.contains('inv-celda'));
+
+        function fusionarExistencias(listaServidor) {
+            const enServidor = existenciasDe(listaServidor.map(limpiarProducto));
+            // Sin base (inventario guardado antes de esta versión): si no hay cambios por enviar, panel y servidor coincidían
+            const base = inventario.base || (inventario.enServidor ? existenciasDe(inventario.productos) : null);
+            let cambiados = 0;
+            if (base && !conexionInv) {
+                inventario.productos.forEach((p) => {
+                    const id = String(p.id), s = enServidor[id], b = base[id];
+                    if (typeof s !== 'number' || typeof b !== 'number' || typeof p.stock !== 'number' || s === b) return;
+                    const nuevo = p.stock === b ? s : Math.max(0, Math.round((p.stock + s - b) * 1000) / 1000);
+                    if (nuevo !== p.stock) { p.stock = nuevo; cambiados++; }
+                });
+            }
+            inventario.base = enServidor;
+            return cambiados;
+        }
+
+        // Productos del inventario que tiene el servidor, o null si no se pudo leer (o todavía no hay ninguno: 404)
+        async function leerInventarioDelServidor() {
+            let res;
+            try { res = await apiFetch(`${API_RAIZ}/inventario/search/${encodeURIComponent(claveServidor())}`); } catch (_) { return null; }
+            if (!res.ok) return null;
+            const lista = (await res.json().catch(() => null))?.companies?.[0]?.inventory;
+            return Array.isArray(lista) ? lista : null;
+        }
+        const avisarExistencias = (n) => notificar('info', `Se actualizaron las existencias de ${n} producto${n === 1 ? '' : 's'} con lo vendido en el kiosko.`);
+
+        // Al abrir el panel, al entrar a Inventario, al volver a la ventana y cada minuto: trae lo que vendió el kiosko.
+        // No se hace mientras se edita un producto o hay un envío en curso (ese envío ya lee el servidor antes de guardar).
+        let invUltimaLectura = 0, invEnvios = 0;
+        async function ponerExistenciasAlDia(forzar = false) {
+            if (!SESION || !claveServidor() || !inventario.productos.length || conexionInv || invEnviando || editandoInventario()) return;
+            if (!forzar && Date.now() - invUltimaLectura < 20000) return;
+            invUltimaLectura = Date.now();
+            const enviosAntes = invEnvios;
+            const lista = await leerInventarioDelServidor();
+            // Si mientras se leía empezó o terminó un envío, o se abrió un producto, esta lectura ya no vale
+            if (!lista || invEnviando || enviosAntes !== invEnvios || editandoInventario()) return;
+            const cambiados = fusionarExistencias(lista);
+            guardar('ana_inventario', inventario);
+            if (!cambiados) return;
+            renderInventario();
+            avisarExistencias(cambiados);
+        }
+
         // ---------- Envío al backend ----------
         function inventarioParaServidor() {
             return {
                 companies: [{
-                    name_company: empresa.nombre,
+                    // Siempre presente: sin nombre guardado iría sin esta clave y el servidor rechaza el inventario (400)
+                    name_company: empresa.nombre || '',
                     sector: empresa.sector || '',
                     details: { description: unirFrases(empresa.sector, empresa.productos), employees_count: '', location: empresa.ubicacion || '' },
                     inventory: inventario.productos
@@ -4176,14 +4339,22 @@
             const version = inventario.actualizado;
             const nombre = encodeURIComponent(claveServidor());
             renderEstadoInventario('Enviando al servidor...');
-            let ok = false;
+            let ok = false, enviadas = {};
             try {
                 let res;
                 if (!inventario.productos.length) {
                     res = await apiFetch(`${API_RAIZ}/inventario/delete/${nombre}`, { method: 'DELETE' });
                     if (res.status === 404) res = { ok: true, status: 200 }; // ya no había inventario en el servidor
                 } else {
+                    // Antes de reemplazar el inventario del servidor se leen las existencias que haya descontado el kiosko
+                    const delServidor = await leerInventarioDelServidor();
+                    const cambiados = delServidor ? fusionarExistencias(delServidor) : 0;
+                    if (cambiados) {
+                        if (!editandoInventario()) renderTablaInventario();
+                        avisarExistencias(cambiados);
+                    }
                     const json = JSON.stringify(inventarioParaServidor());
+                    enviadas = existenciasDe(inventario.productos);
                     const formData = new FormData();
                     formData.append('inventory', new Blob([json], { type: 'application/json' }), 'inventario.json');
                     res = await apiFetch(`${API_RAIZ}/inventario/load`, { method: 'POST', body: formData });
@@ -4191,6 +4362,7 @@
                 }
                 marcarServidor(res.status < 500);
                 if (!res.ok) throw new Error(`Error en /inventario: ${res.status}`);
+                inventario.base = enviadas; // lo que quedó en el servidor: punto de partida para la próxima lectura
                 if (inventario.actualizado === version) inventario.enServidor = new Date().toISOString();
                 datosCambiaron();
                 ok = true;
@@ -4203,6 +4375,7 @@
                 invAvisoFallo = true;
             } finally {
                 invEnviando = false;
+                invEnvios++;
             }
             guardar('ana_inventario', inventario);
             renderEstadoInventario();
@@ -4235,6 +4408,7 @@
                 if (!Array.isArray(lista) || !lista.length || inventario.productos.length) return;
                 inventario.productos = asegurarIds(lista.map(limpiarProducto).filter((p) => p.item));
                 inventario.origen = 'servidor';
+                inventario.base = existenciasDe(inventario.productos);
                 inventario.actualizado = inventario.enServidor = new Date().toISOString();
                 guardar('ana_inventario', inventario);
                 renderInventario();
@@ -4696,11 +4870,12 @@
             cambiarPagina(anterior, PESTANAS[nombre], misma); // la actual se desvanece y la nueva entra en cascada
             guardar('ana_pestana', nombre);
             if (location.hash !== `#${nombre}`) history.replaceState(null, '', `#${nombre}`);
-            if (nombre === 'inventario') traerInventarioDelServidor();
+            if (nombre === 'inventario') { traerInventarioDelServidor(); ponerExistenciasAlDia(); }
             if (nombre === 'conexiones') {
                 eventosNuevos = 0;
                 renderBadgeConexiones();
                 refrescarCanales();
+                if (panelListo && kioskoConPedidos !== false) cargarPedidosKiosko();
             }
         }
         document.querySelectorAll('#tabs .tab').forEach((t) => t.addEventListener('click', () => mostrarPestana(t.dataset.tab)));
@@ -4915,6 +5090,140 @@
         function refrescarCanales() {
             CANALES.forEach((c) => cargarMetricas(c));
         }
+
+        // ==========================================
+        // KIOSKO DE AUTOSERVICIO (Conexiones → Kiosko)
+        // El kiosko es otra aplicación: la empresa lo abre en la pantalla de su local e inicia sesión con esta misma
+        // cuenta. Aquí se abre, se configura (bloque 'kiosko' de la ficha) y se ven sus pedidos (GET /kiosko/pedidos).
+        // ==========================================
+        let pedidosKiosko = cargar('ana_kiosko_pedidos', null); // última respuesta de /kiosko/pedidos
+        let kioskoConPedidos = null;                            // false: el servidor todavía no tiene esa ruta (404)
+        let kioskoTimer = null;
+        const KIOSKO_INTERVALO_MS = 60000;
+
+        const dineroKiosko = (lista) => (Array.isArray(lista) && lista.length
+            ? lista.map((t) => `${mostrarNumero(Number(t.monto) || 0)}${t.moneda ? ` ${t.moneda}` : ''}`).join(' + ') : '0');
+        const lineaKiosko = (l) => `${mostrarNumero(Number(l.cantidad) || 0)}${l.unidad ? ` ${l.unidad}` : ''} ${l.nombre || ''}`.trim();
+
+        // ¿El servidor guardó el bloque 'kiosko'? Se sabe por la ficha que devuelve al guardarla.
+        function anotarKioskoEnServidor(fichaGuardada) {
+            if (!fichaGuardada || typeof fichaGuardada !== 'object') return;
+            kiosko.enServidor = !!(fichaGuardada.kiosko && typeof fichaGuardada.kiosko === 'object');
+            guardar('ana_kiosko', kiosko);
+            renderKiosko();
+        }
+
+        function renderKiosko() {
+            $('kioskoAbrir').href = KIOSKO_URL;
+            if (document.activeElement !== $('kioskoPago')) $('kioskoPago').value = kiosko.pago || '';
+            if (document.activeElement !== $('kioskoSaludo')) $('kioskoSaludo').value = kiosko.saludo || '';
+            if (document.activeElement !== $('kioskoVoz')) $('kioskoVoz').value = kiosko.voz || '';
+            $('kioskoNota').textContent = kiosko.enServidor === false
+                ? 'Guardado en este navegador. El servidor todavía no admite esta configuración: llegará al kiosko cuando se actualice.'
+                : kiosko.enServidor ? 'Guardado en el servidor.'
+                : 'Lo que escribas aquí personaliza el kiosko de tu empresa.';
+
+            const estado = $('kioskoEstado'), kpis = $('kioskoKpis'), feed = $('kioskoPedidos');
+            const poner = (clase, texto) => { estado.className = `pill ${clase}`; estado.innerHTML = `<span class="punto"></span>${escaparHtml(texto)}`; };
+            if (kioskoConPedidos === false) {
+                poner('off', 'Pedidos no disponibles');
+                kpis.innerHTML = '<div class="vacio" style="grid-column: 1 / -1;">El servidor todavía no registra los pedidos del kiosko. Cuando se actualice, aparecerán aquí.</div>';
+                feed.innerHTML = '';
+                $('kioskoActualizado').textContent = '';
+                return;
+            }
+            const data = pedidosKiosko;
+            if (!data) {
+                poner('off', 'Sin pedidos');
+                kpis.innerHTML = '<div class="vacio" style="grid-column: 1 / -1;">Todavía no hay pedidos del kiosko.</div>';
+                feed.innerHTML = '';
+                $('kioskoActualizado').textContent = '';
+                return;
+            }
+            const hoy = data.hoy || {};
+            const lista = Array.isArray(data.pedidos) ? data.pedidos : [];
+            poner(hoy.pedidos ? 'on' : 'off', hoy.pedidos ? 'Con pedidos hoy' : lista.length ? 'Sin pedidos hoy' : 'Sin pedidos');
+            $('kioskoActualizado').textContent = data.actualizado ? `Actualizado ${horaCorta(data.actualizado)}` : '';
+            const masVendido = (hoy.mas_vendidos || [])[0];
+            const cifras = [
+                ['Pedidos hoy', formatearValor(Number(hoy.pedidos) || 0)],
+                ['Ventas hoy', escaparHtml(dineroKiosko(hoy.ventas))],
+                ['Más vendido hoy', escaparHtml(masVendido ? masVendido.nombre : '—')],
+                ['Pedidos en total', formatearValor(Number(data.total) || lista.length)]
+            ];
+            kpis.innerHTML = cifras.map(([etiqueta, valor]) => `
+                <div class="kpi">
+                    <div class="kpi-label" title="${escaparHtml(etiqueta)}">${escaparHtml(etiqueta)}</div>
+                    <div class="kpi-valor">${valor}</div>
+                </div>`).join('');
+            feed.innerHTML = lista.length ? lista.slice(0, 8).map((p) => `
+                <div class="evento">
+                    <span class="evento-hora">${p.fecha ? horaCorta(p.fecha) : ''}</span>
+                    <div class="min-w-0">
+                        <div class="evento-titulo truncate">${escaparHtml(p.numero || 'Pedido')} · ${escaparHtml(dineroKiosko(p.totales))}</div>
+                        <div class="evento-texto">${escaparHtml((Array.isArray(p.lineas) ? p.lineas : []).map(lineaKiosko).join(', '))}</div>
+                    </div>
+                </div>`).join('') : '<div class="ayuda" style="padding: 0.3rem 0;">Aquí aparecerán los pedidos que se confirmen en el kiosko.</div>';
+        }
+
+        async function cargarPedidosKiosko(manual = false) {
+            if (!SESION || !claveServidor()) { if (manual) notificar('info', 'Inicia sesión para ver los pedidos del kiosko.'); return; }
+            try {
+                const res = await apiFetch(`${API_RAIZ}/kiosko/pedidos/${encodeURIComponent(claveServidor())}?limite=20`);
+                marcarServidor(res.status < 500); // cualquier respuesta legible (incluso 404) viene del servidor
+                if (res.status === 404) {
+                    // El servidor todavía no tiene esta ruta: se deja de preguntar (se reintenta al recargar o con el botón)
+                    kioskoConPedidos = false;
+                    if (kioskoTimer) { clearInterval(kioskoTimer); kioskoTimer = null; }
+                    renderKiosko();
+                    if (manual) notificar('info', 'El servidor todavía no registra los pedidos del kiosko.');
+                    return;
+                }
+                if (!res.ok) throw new Error(`Error en /kiosko/pedidos: ${res.status}`);
+                const data = await res.json();
+                data.actualizado = new Date().toISOString();
+                const antes = pedidosKiosko && Array.isArray(pedidosKiosko.pedidos) ? new Set(pedidosKiosko.pedidos.map((p) => p.id || p.numero)) : null;
+                kioskoConPedidos = true;
+                pedidosKiosko = data;
+                guardar('ana_kiosko_pedidos', data);
+                // Pedidos que no se habían visto: aviso, y las existencias del inventario se ponen al día
+                const nuevos = antes ? (data.pedidos || []).filter((p) => !antes.has(p.id || p.numero)) : [];
+                if (nuevos.length) {
+                    notificar('info', nuevos.length === 1 ? `Kiosko: pedido ${nuevos[0].numero || ''} por ${dineroKiosko(nuevos[0].totales)}.` : `Kiosko: ${nuevos.length} pedidos nuevos.`);
+                    if (pestanaActiva !== 'conexiones') { eventosNuevos += nuevos.length; renderBadgeConexiones(); }
+                    ponerExistenciasAlDia(true);
+                }
+                renderKiosko();
+            } catch (err) {
+                console.error('No se pudieron cargar los pedidos del kiosko:', err);
+                if (err instanceof TypeError) marcarServidor(false);
+                if (manual) notificar('error', 'No se pudo conectar con el servidor para traer los pedidos del kiosko.');
+            }
+        }
+
+        $('kioskoRefrescar').addEventListener('click', () => cargarPedidosKiosko(true));
+        $('kioskoCopiar').addEventListener('click', async () => {
+            try {
+                await copiarTexto(KIOSKO_URL);
+                notificar('info', 'Enlace del kiosko copiado. Ábrelo en la pantalla de tu local.');
+            } catch (_) {
+                notificar('alerta', 'No se pudo copiar el enlace del kiosko. Inténtalo de nuevo.');
+            }
+        });
+        $('kioskoForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            kiosko = { ...kiosko, pago: $('kioskoPago').value.trim(), saludo: $('kioskoSaludo').value.trim(), voz: $('kioskoVoz').value.trim(), actualizado: new Date().toISOString(), enServidor: null };
+            guardar('ana_kiosko', kiosko);
+            renderKiosko();
+            if (!empresa.nombre) {
+                notificar('alerta', 'Se guardó en este navegador. Para enviarlo al servidor, guarda primero el nombre de tu empresa en la pestaña Empresa.');
+                return;
+            }
+            $('kioskoGuardar').disabled = true;
+            const ok = await enviarEmpresaAlServidor(); // el bloque viaja dentro de la ficha de la empresa
+            $('kioskoGuardar').disabled = false;
+            notificar(ok ? 'ok' : 'alerta', ok ? 'Configuración del kiosko guardada.' : 'Se guardó en este navegador, pero no llegó al servidor. Inténtalo de nuevo cuando el servidor esté activo.');
+        });
 
         // ==========================================
         // LOGIN DE LAS EMPRESAS
@@ -5397,6 +5706,7 @@
         renderConexion();
         mostrarVistaInv(vistaInv);
         CANALES.forEach(renderCanal);
+        renderKiosko();
         if (SESION) {
             $('cerrarSesion').classList.remove('hidden');
             $('cerrarSesion').title = `Cerrar sesión (${SESION.correo})`;
@@ -5417,6 +5727,14 @@
             setTimeout(revisarSincronizacion, 3000);
             refrescarCanales();
             metricsTimer = setInterval(refrescarCanales, METRICS_INTERVALO_MS);
+            if (SESION) {
+                // Kiosko: sus pedidos, y las existencias que haya descontado en el inventario
+                cargarPedidosKiosko();
+                kioskoTimer = setInterval(() => { if (!document.hidden) cargarPedidosKiosko(); }, KIOSKO_INTERVALO_MS);
+                setTimeout(ponerExistenciasAlDia, 1500);
+                setInterval(() => { if (!document.hidden) ponerExistenciasAlDia(); }, 60000);
+                document.addEventListener('visibilitychange', () => { if (!document.hidden) ponerExistenciasAlDia(); });
+            }
         }
         mostrarPestana(location.hash.replace('#', '') || cargar('ana_pestana', 'principal'));
         moverIndicador(true);
