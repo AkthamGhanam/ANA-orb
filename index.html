@@ -876,12 +876,53 @@
         .logo-canal svg { width: 1.05rem; height: 1.05rem; }
         .logo-ig { background: linear-gradient(45deg, #f58529, #dd2a7b 55%, #8134af); }
         .logo-kiosko { background: var(--noche); color: var(--menta); }
-        .kiosko-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.75rem 1rem; }
-        .kiosko-campos textarea.input { min-height: 4.2rem; }
         .kiosko-pie { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
         .kiosko-botones { display: flex; gap: 0.5rem; flex-wrap: wrap; }
         .kiosko-botones a.btn-secundario { text-decoration: none; }
         @media (max-width: 30rem) { #kioskoActualizado { display: none; } } /* en celulares no cabe junto al estado */
+        /* Empresa → Kiosko: personalización del kiosko */
+        .kp-aviso { font-size: 0.8rem; line-height: 1.45; padding: 0.65rem 0.85rem; border-radius: 0.75rem; border: 1px solid rgba(242, 146, 90, 0.4); background: rgba(242, 146, 90, 0.1); color: var(--texto); }
+        .color-campo { display: flex; align-items: center; gap: 0.55rem; min-height: 2.6rem; padding: 0.25rem 0.3rem; border: 1px solid var(--borde); border-radius: 0.75rem; background: var(--superficie-2); }
+        .color-campo input[type="color"] { width: 2rem; height: 2rem; padding: 0; border: 1px solid var(--borde); border-radius: 0.5rem; background: none; cursor: pointer; flex-shrink: 0; overflow: hidden; }
+        .color-campo input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+        .color-campo input[type="color"]::-webkit-color-swatch { border: none; }
+        .color-campo input[type="color"]::-moz-color-swatch { border: none; }
+        .color-campo .color-valor { flex: 1; min-width: 0; font-size: 0.8rem; color: var(--texto-suave); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .color-campo.auto [data-color-auto] { visibility: hidden; }
+        .rango { display: flex; align-items: center; gap: 0.6rem; }
+        .rango input[type="range"] { flex: 1; min-width: 0; accent-color: var(--verde); }
+        .rango output { font-size: 0.8rem; color: var(--texto-suave); min-width: 3.4rem; text-align: right; font-variant-numeric: tabular-nums; }
+        .kp-imagen { display: flex; align-items: center; gap: 0.8rem; }
+        .kp-miniatura { width: 3.2rem; height: 5rem; flex-shrink: 0; border-radius: 0.6rem; border: 1px dashed var(--borde-fuerte); background: var(--superficie-2) center / cover no-repeat; }
+        .kp-miniatura.con { border-style: solid; border-color: var(--borde); }
+        .kp-marco { padding: 0.85rem; }
+        .kp-pantalla {
+            --kp-texto: #f4f4f5; --kp-texto-2: #a1a1aa; --kp-panel: #18181b; --kp-linea: #2c2c31; --kp-acento: #fafafa; --kp-sobre: #09090b; --kp-orbe: 244, 244, 245;
+            position: relative; aspect-ratio: 9 / 16; border-radius: 1.1rem; overflow: hidden; border: 1px solid var(--borde);
+            display: flex; flex-direction: column; align-items: center; padding: 0.9rem 0.8rem 0.8rem; gap: 0.35rem;
+            color: var(--kp-texto); text-align: center; background: #09090b center / cover no-repeat; font-family: inherit;
+        }
+        .kp-p-empresa { align-self: flex-start; font-size: 0.62rem; color: var(--kp-texto-2); }
+        .kp-p-personaje { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; }
+        .kp-orbe {
+            width: 62%; aspect-ratio: 1; border-radius: 50%; transform: scale(var(--kp-escala, 1));
+            background-image: radial-gradient(rgba(var(--kp-orbe), 0.95) 0.9px, transparent 1.5px); background-size: 7px 7px;
+            -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 70%); mask-image: radial-gradient(circle, #000 52%, transparent 70%);
+            animation: kpLatir 4s ease-in-out infinite;
+        }
+        @keyframes kpLatir { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+        .kp-figura { height: 78%; max-width: 70%; transform: scale(var(--kp-escala, 1)); color: var(--kp-texto); opacity: 0.85; }
+        .kp-figura-nota { font-size: 0.6rem; color: var(--kp-texto-2); margin-top: 0.2rem; }
+        .kp-p-nombre { font-size: 0.56rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--kp-texto-2); }
+        .kp-p-titulo { font-size: 1rem; font-weight: 600; line-height: 1.2; margin-top: 0.3rem; overflow-wrap: anywhere; }
+        .kp-p-empezar { font-size: 0.66rem; padding: 0.4rem 0.9rem; border-radius: 999px; border: 1px solid var(--kp-linea); background: var(--kp-panel); margin-top: 0.15rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .kp-p-saludo { font-size: 0.68rem; line-height: 1.35; margin: 0.45rem 0 0; color: var(--kp-texto); overflow-wrap: anywhere; }
+        .kp-p-fila { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.4rem; padding: 0.4rem 0.45rem 0.4rem 0.65rem; border-radius: 0.8rem; border: 1px solid var(--kp-linea); background: var(--kp-panel); }
+        .kp-p-total { font-size: 0.6rem; color: var(--kp-texto-2); }
+        .kp-p-total b { color: var(--kp-texto); font-size: 0.78rem; margin-left: 0.25rem; }
+        .kp-p-boton { font-size: 0.66rem; font-weight: 600; padding: 0.4rem 0.75rem; border-radius: 0.6rem; background: var(--kp-acento); color: var(--kp-sobre); }
+        .estado-pedido { display: inline-block; font-size: 0.68rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--superficie-2); border: 1px solid var(--borde); color: var(--texto-suave); margin-left: 0.35rem; vertical-align: middle; }
+        .estado-pedido.listo { background: var(--verde-suave); border-color: var(--borde-fuerte); color: var(--verde-texto); }
 
         .webhook-fila { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
         .webhook-fila .label { margin-bottom: 0.15rem; }
@@ -1490,6 +1531,11 @@
                 <span class="min-w-0"><b>Asistente</b><small>Nombre, tono y estilo</small></span>
                 <span class="subnav-punto hidden" data-pendiente="asistente" title="Cambios sin guardar"></span>
             </button>
+            <button type="button" class="subnav-item" data-apartado="kiosko">
+                <span class="card-icono"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 16v5m-4 0h8M9.5 7.5h5m-5 3.5h5"/></svg></span>
+                <span class="min-w-0"><b>Kiosko</b><small>Fondo, personaje, voz y trato</small></span>
+                <span class="subnav-punto hidden" data-pendiente="kiosko" title="Cambios sin guardar"></span>
+            </button>
             <button type="button" class="subnav-item" data-apartado="subir">
                 <span class="card-icono"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></span>
                 <span class="min-w-0"><b>Subir archivos</b><small>Documentos e imágenes</small></span>
@@ -1722,6 +1768,256 @@
                     <div class="flex items-center gap-2">
                         <button type="button" id="asistenteRestablecer" class="btn-texto">Restablecer</button>
                         <button type="submit" class="btn-verde" title="Guarda Empresa y Asistente juntos">Guardar todo</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- Apartado: personalización del kiosko (se guarda en el kiosko, no en la ficha del asistente) -->
+        <section id="apartado-kiosko" class="card apartado hidden">
+            <div class="card-head">
+                <div class="card-title">
+                    <span class="card-icono"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 16v5m-4 0h8M9.5 7.5h5m-5 3.5h5"/></svg></span>
+                    <span>Kiosko <span class="card-sub">· cómo se ve, suena y habla en tu local</span></span>
+                </div>
+                <a class="btn-texto" id="kpAbrir" target="_blank" rel="noopener" style="text-decoration: none;">Abrir kiosko ↗</a>
+            </div>
+            <form id="kpForm" class="flex flex-col flex-1 min-h-0" autocomplete="off" novalidate>
+                <div class="card-body apartado-body">
+                    <p class="ayuda">Lo que cambies aquí aplica <b>solo al kiosko</b>: el asistente del chat y de tus otros canales sigue igual. Cada parte es independiente y lo que dejes sin tocar usa lo del asistente o el diseño original del kiosko.</p>
+                    <div id="kpAviso" class="kp-aviso hidden" role="status"></div>
+                    <div class="asistente-layout">
+                        <div class="flex flex-col" style="gap: 1.25rem;">
+                            <div class="grupo">
+                                <div class="grupo-titulo">Fondo</div>
+                                <div>
+                                    <span class="label">Tipo de fondo</span>
+                                    <div class="segmentado">
+                                        <label><input type="radio" name="kpFondoTipo" value="degradado" data-kp="fondo.tipo"><span>Degradado</span></label>
+                                        <label><input type="radio" name="kpFondoTipo" value="color" data-kp="fondo.tipo"><span>Color liso</span></label>
+                                        <label><input type="radio" name="kpFondoTipo" value="imagen" data-kp="fondo.tipo"><span>Imagen</span></label>
+                                    </div>
+                                </div>
+                                <div class="campos-2">
+                                    <div>
+                                        <span class="label">Color de la pantalla</span>
+                                        <div class="color-campo" data-color="fondo.color">
+                                            <input type="color" aria-label="Color de la pantalla">
+                                            <span class="color-valor"></span>
+                                            <button type="button" class="btn-texto" data-color-auto>Original</button>
+                                        </div>
+                                    </div>
+                                    <div data-kp-ver="fondo.tipo=degradado">
+                                        <span class="label">Luz detrás del personaje</span>
+                                        <div class="color-campo" data-color="fondo.color2">
+                                            <input type="color" aria-label="Luz detrás del personaje">
+                                            <span class="color-valor"></span>
+                                            <button type="button" class="btn-texto" data-color-auto>Automática</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div data-kp-ver="fondo.tipo=imagen" class="grupo" style="gap: 0.7rem;">
+                                    <div class="kp-imagen">
+                                        <span class="kp-miniatura" id="kpMiniatura"></span>
+                                        <div class="min-w-0" style="flex: 1;">
+                                            <div class="kiosko-botones">
+                                                <button type="button" class="btn-secundario" id="kpSubirImagen">Elegir imagen</button>
+                                                <button type="button" class="btn-texto hidden" id="kpQuitarImagen">Quitar</button>
+                                            </div>
+                                            <p class="ayuda" id="kpImagenNota" style="margin-top: 0.35rem;">JPG, PNG o WebP. Mejor en vertical, como la pantalla del kiosko.</p>
+                                        </div>
+                                        <input type="file" id="kpArchivoImagen" class="hidden" accept="image/jpeg,image/png,image/webp">
+                                    </div>
+                                    <div>
+                                        <label class="label" for="kpVelo">Oscurecer la imagen <span class="texto-tenue">(para que el texto se lea)</span></label>
+                                        <div class="rango"><input type="range" id="kpVelo" min="0" max="90" step="5" data-kp="fondo.velo"><output id="kpVeloValor"></output></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grupo">
+                                <div class="grupo-titulo">Color de los botones</div>
+                                <div class="campos-2">
+                                    <div>
+                                        <span class="label">Botones principales y lo que resalta</span>
+                                        <div class="color-campo" data-color="acento">
+                                            <input type="color" aria-label="Color de los botones">
+                                            <span class="color-valor"></span>
+                                            <button type="button" class="btn-texto" data-color-auto>Original</button>
+                                        </div>
+                                    </div>
+                                    <p class="ayuda" style="align-self: end;">El color del texto se ajusta solo para que siempre se lea sobre el fondo y sobre los botones.</p>
+                                </div>
+                            </div>
+
+                            <div class="grupo">
+                                <div class="grupo-titulo">Personaje</div>
+                                <div class="tonos">
+                                    <label class="opcion"><input type="radio" name="kpPersonaje" value="orbe" data-kp="personaje.tipo"><span class="opcion-caja"><b>Orbe</b><small>Esfera de luz que late con la voz.</small></span></label>
+                                    <label class="opcion"><input type="radio" name="kpPersonaje" value="avatar" data-kp="personaje.tipo"><span class="opcion-caja"><b>Personaje 3D</b><small>Mira, parpadea y mueve la boca al hablar.</small></span></label>
+                                    <label class="opcion"><input type="radio" name="kpPersonaje" value="ninguno" data-kp="personaje.tipo"><span class="opcion-caja"><b>Sin personaje</b><small>Solo el fondo y los textos.</small></span></label>
+                                </div>
+                                <div class="fila-opciones" data-kp-ver="personaje.tipo=orbe,avatar">
+                                    <div>
+                                        <span class="label">Tamaño</span>
+                                        <div class="segmentado">
+                                            <label><input type="radio" name="kpTamano" value="pequeno" data-kp="personaje.tamano"><span>Pequeño</span></label>
+                                            <label><input type="radio" name="kpTamano" value="normal" data-kp="personaje.tamano"><span>Normal</span></label>
+                                            <label><input type="radio" name="kpTamano" value="grande" data-kp="personaje.tamano"><span>Grande</span></label>
+                                        </div>
+                                    </div>
+                                    <div data-kp-ver="personaje.tipo=orbe" style="min-width: 13rem;">
+                                        <span class="label">Color del orbe</span>
+                                        <div class="color-campo" data-color="personaje.color">
+                                            <input type="color" aria-label="Color del orbe">
+                                            <span class="color-valor"></span>
+                                            <button type="button" class="btn-texto" data-color-auto>Automático</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div data-kp-ver="personaje.tipo=avatar">
+                                    <label class="label" for="kpModelo">Tu propio personaje <span class="texto-tenue">(opcional, enlace https a un archivo .vrm)</span></label>
+                                    <input id="kpModelo" class="input" type="url" maxlength="400" placeholder="Si lo dejas vacío, usa el personaje incluido" data-kp="personaje.modelo">
+                                </div>
+                            </div>
+
+                            <div class="grupo">
+                                <div class="grupo-titulo">Voz</div>
+                                <div class="campos-2">
+                                    <div>
+                                        <label class="label" for="kpVozLista">Voz del kiosko</label>
+                                        <select id="kpVozLista" class="input"><option value="">La voz original del kiosko</option><option value="__otra">Otra (pegar el ID de la voz)</option></select>
+                                    </div>
+                                    <div id="kpVozIdCaja" class="hidden">
+                                        <label class="label" for="kpVozId">ID de la voz <span class="texto-tenue">(ElevenLabs)</span></label>
+                                        <input id="kpVozId" class="input" maxlength="60" placeholder="Ej. 9Ux14cxOYULytGFBVsW4" data-kp="voz.id">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="label" for="kpVelocidad">Velocidad al hablar</label>
+                                    <div class="rango">
+                                        <span class="texto-tenue" style="font-size: 0.75rem;">Lenta</span>
+                                        <input type="range" id="kpVelocidad" min="0.7" max="1.2" step="0.05">
+                                        <span class="texto-tenue" style="font-size: 0.75rem;">Rápida</span>
+                                        <output id="kpVelocidadValor"></output>
+                                        <button type="button" class="btn-texto" id="kpVelocidadAuto">Original</button>
+                                    </div>
+                                </div>
+                                <div class="kiosko-pie">
+                                    <p class="ayuda" id="kpVozNota" style="flex: 1; min-width: 12rem;"></p>
+                                    <button type="button" class="btn-secundario" id="kpEscuchar">
+                                        <svg class="icono-boton" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zm4.5 3.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12"/></svg>
+                                        Escuchar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grupo">
+                                <div class="grupo-titulo">Forma de comunicarse</div>
+                                <div class="campos-3">
+                                    <div>
+                                        <label class="label" for="kpNombre">Nombre en el kiosko</label>
+                                        <input id="kpNombre" class="input" maxlength="30" data-kp="habla.nombre">
+                                    </div>
+                                    <div>
+                                        <label class="label" for="kpIdioma">Idioma</label>
+                                        <select id="kpIdioma" class="input" data-kp="habla.idioma">
+                                            <option value="">Igual que el asistente</option>
+                                            <option value="es">Español</option>
+                                            <option value="en">Inglés</option>
+                                            <option value="pt">Portugués</option>
+                                            <option value="auto">El mismo del cliente</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="label" for="kpTono">Tono</label>
+                                        <select id="kpTono" class="input" data-kp="habla.tono">
+                                            <option value="">Igual que el asistente</option>
+                                            <option value="Profesional">Profesional</option>
+                                            <option value="Cercano">Cercano</option>
+                                            <option value="Formal">Formal</option>
+                                            <option value="Entusiasta">Entusiasta</option>
+                                            <option value="Directo">Directo</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="fila-opciones">
+                                    <div>
+                                        <span class="label">Trato</span>
+                                        <div class="segmentado">
+                                            <label><input type="radio" name="kpTrato" value="" data-kp="habla.trato"><span>Igual que el asistente</span></label>
+                                            <label><input type="radio" name="kpTrato" value="tu" data-kp="habla.trato"><span>Tú</span></label>
+                                            <label><input type="radio" name="kpTrato" value="usted" data-kp="habla.trato"><span>Usted</span></label>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <span class="label">Largo de lo que dice</span>
+                                        <div class="segmentado">
+                                            <label><input type="radio" name="kpLargo" value="breve" data-kp="habla.largo"><span>Breve</span></label>
+                                            <label><input type="radio" name="kpLargo" value="normal" data-kp="habla.largo"><span>Con más detalle</span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="campos-2">
+                                    <div>
+                                        <label class="label" for="kpSaludo">Saludo al empezar <span class="texto-tenue">(opcional)</span></label>
+                                        <input id="kpSaludo" class="input" maxlength="160" data-kp="habla.saludo">
+                                    </div>
+                                    <div>
+                                        <label class="label" for="kpDespedida">Despedida al cerrar el pedido <span class="texto-tenue">(opcional)</span></label>
+                                        <input id="kpDespedida" class="input" maxlength="160" placeholder="Ej. ¡Gracias por tu compra, vuelve pronto!" data-kp="habla.despedida">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="label" for="kpIndicaciones">Indicaciones solo para el kiosko <span class="texto-tenue">(se suman a las del asistente)</span></label>
+                                    <textarea id="kpIndicaciones" class="input" rows="3" maxlength="600" placeholder="Ej. Ofrece el combo del día. Recuerda que las bebidas se retiran en la barra." data-kp="habla.indicaciones"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="grupo">
+                                <div class="grupo-titulo">Pantalla de inicio y comprobante</div>
+                                <div class="campos-2">
+                                    <div>
+                                        <label class="label" for="kpTitulo">Bienvenida en la pantalla de inicio</label>
+                                        <input id="kpTitulo" class="input" maxlength="60" data-kp="textos.titulo">
+                                    </div>
+                                    <div>
+                                        <label class="label" for="kpEmpezar">Texto del botón para empezar</label>
+                                        <input id="kpEmpezar" class="input" maxlength="40" placeholder="Toca para empezar" data-kp="textos.empezar">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="label" for="kpPago">Datos de pago <span class="texto-tenue">(salen en el comprobante)</span></label>
+                                    <textarea id="kpPago" class="input" rows="3" maxlength="500" placeholder="Ej. Pago móvil: Banco, teléfono y documento. Si lo dejas vacío: «Paga en caja con tu número de orden»." data-kp="textos.pago"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <aside class="vista-previa" aria-label="Vista previa del kiosko">
+                            <div class="vista-previa-head">
+                                <span class="orbe-mini"></span>
+                                <span><b>Vista previa</b><small>Así se verá en tu local</small></span>
+                            </div>
+                            <div class="kp-marco">
+                                <div class="kp-pantalla" id="kpPantalla">
+                                    <span class="kp-p-empresa" id="kpPEmpresa"></span>
+                                    <div class="kp-p-personaje" id="kpPPersonaje"></div>
+                                    <span class="kp-p-nombre" id="kpPNombre"></span>
+                                    <b class="kp-p-titulo" id="kpPTitulo"></b>
+                                    <span class="kp-p-empezar" id="kpPEmpezar"></span>
+                                    <p class="kp-p-saludo" id="kpPSaludo"></p>
+                                    <div class="kp-p-fila"><span class="kp-p-total">Total <b>$9.80</b></span><span class="kp-p-boton">Confirmar</span></div>
+                                </div>
+                            </div>
+                            <div class="vista-previa-pie" id="kpChips"></div>
+                        </aside>
+                    </div>
+                </div>
+                <div class="form-pie">
+                    <span id="kpEstado" class="estado-form"></span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="kpRestablecer" class="btn-texto" title="Vuelve al kiosko original. Se aplica al guardar.">Restablecer</button>
+                        <button type="submit" class="btn-verde" id="kpGuardar">Guardar kiosko</button>
                     </div>
                 </div>
             </form>
@@ -2108,8 +2404,8 @@
                 <div class="seccion">
                     <div class="webhook-fila">
                         <div class="min-w-0">
-                            <span class="label">Pantalla de autoservicio</span>
-                            <p class="ayuda">Ábrelo en la pantalla de tu local e inicia sesión con esta misma cuenta: <span data-nombre-ia>ANA</span> atiende ahí con la información y el inventario de tu empresa.</p>
+                            <span class="label">Pantalla de pedidos</span>
+                            <p class="ayuda">Ábrela en una pantalla de tu cocina o mostrador e inicia sesión con esta misma cuenta. Ahí solo se ven los pedidos del kiosko: entran al momento, se marcan como listos y se entregan. También tiene una vista para que los clientes vean su número.</p>
                         </div>
                         <div class="kiosko-botones">
                             <button type="button" class="btn-secundario" id="kioskoCopiar">
@@ -2118,31 +2414,15 @@
                             </button>
                             <a class="btn-secundario" id="kioskoAbrir" target="_blank" rel="noopener">
                                 <svg class="icono-boton" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5l-8 8M10 7H6a1 1 0 00-1 1v10a1 1 0 001 1h10a1 1 0 001-1v-4"/></svg>
-                                Abrir kiosko
+                                Abrir pantalla de pedidos
                             </a>
                         </div>
                     </div>
 
-                    <form id="kioskoForm" novalidate>
-                        <div class="kiosko-campos">
-                            <div>
-                                <label class="label" for="kioskoPago">Datos de pago <span class="texto-tenue">(salen en el comprobante)</span></label>
-                                <textarea id="kioskoPago" class="input" maxlength="500" placeholder="Ej. Pago móvil: Banco, teléfono y documento. O: Paga en caja con tu número de orden."></textarea>
-                            </div>
-                            <div>
-                                <label class="label" for="kioskoSaludo">Saludo en el kiosko <span class="texto-tenue">(opcional)</span></label>
-                                <textarea id="kioskoSaludo" class="input" maxlength="160" placeholder="Si lo dejas vacío, usa el saludo del asistente"></textarea>
-                            </div>
-                            <div>
-                                <label class="label" for="kioskoVoz">Voz <span class="texto-tenue">(opcional, ID de voz de ElevenLabs)</span></label>
-                                <input id="kioskoVoz" class="input" maxlength="60" placeholder="Si lo dejas vacío, usa la voz del kiosko">
-                            </div>
-                        </div>
-                        <div class="kiosko-pie" style="margin-top: 0.75rem;">
-                            <p class="ayuda" id="kioskoNota"></p>
-                            <button type="submit" class="btn-verde" id="kioskoGuardar">Guardar</button>
-                        </div>
-                    </form>
+                    <div class="kiosko-pie">
+                        <p class="ayuda" style="flex: 1; min-width: 12rem;">El fondo, el personaje, la voz y la forma de hablar del kiosko se cambian en Empresa → Kiosko.</p>
+                        <button type="button" class="btn-texto" id="kioskoPersonalizar">Personalizar el kiosko →</button>
+                    </div>
 
                     <div class="kpis" id="kioskoKpis"></div>
                     <div>
@@ -2182,12 +2462,16 @@
         //                                         Antes de cada envío el panel lo vuelve a leer para no pisar las existencias
         //                                         que descontó el kiosko (ver fusionarExistencias()).
         //   GET/POST /message_into         -> webhook de Instagram (se pega en Meta for Developers)
-        // Rutas que el panel usa pero el servidor todavía no tiene (responden 404 y el panel lo indica):
-        //   GET  /kiosko/pedidos/<empresa> -> pedidos del kiosko de autoservicio:
-        //        { pedidos: [{ numero, fecha: "ISO", canal, lineas: [{ nombre, cantidad, unidad, moneda, subtotal }], totales: [{ moneda, monto }] }],
+        // Rutas del KIOSKO (otra aplicación, en KIOSKO_URL; no pasan por este servidor). Llevan el mismo token de la sesión
+        // y, si el kiosko publicado todavía no las tiene, responden 404 y el panel lo indica:
+        //   GET/PUT /api/panel/personalizacion -> personalización del kiosko de la cuenta (Empresa → Kiosko):
+        //        { personalizacion: { fondo, acento, personaje, voz, habla, textos }, imagenFondo? } (ver kpNeutro())
+        //   GET  /api/panel/voces  -> { motor: 'elevenlabs'|'navegador', voces: [{ id, nombre, detalle }] }
+        //   POST /api/panel/voz    -> muestra de voz (mp3) de { texto, voz: { id, velocidad }, idioma }
+        //   GET  /api/panel/pedidos?desde=<ISO>&limite=<n> -> pedidos del kiosko (Conexiones → Kiosko):
+        //        { pedidos: [{ id, numero, fecha: "ISO", canal, estado, lineas: [{ nombre, cantidad, unidad, moneda, subtotal }], totales: [{ moneda, monto }] }],
         //          total, hoy: { pedidos, ventas: [{ moneda, monto }], mas_vendidos: [{ nombre, unidad, cantidad }] } }
-        //   Bloque 'kiosko' de la ficha ({ pago, saludo, voz }): el panel lo envía con /empresa; un servidor que aún no lo
-        //   conoce lo ignora y el panel lo avisa en Conexiones → Kiosko.
+        // Rutas que el panel usa pero el servidor todavía no tiene (responden 404 y el panel lo indica):
         //   GET  /query/send_image/images/<nombre_imagen> -> devuelve el archivo de 'images_inventory'
         //   GET  /query/metrics/instagram -> métricas reales de Instagram:
         //        { conectado: true, actualizado: "ISO", metricas: [{ etiqueta, valor, delta?: "+12% vs ayer", direccion?: "sube"|"baja" }],
@@ -2200,7 +2484,8 @@
         // deja de usarse en cuanto API_POR_DEFECTO cambie.
         const API_POR_DEFECTO = 'https://3-134-231-79.sslip.io/query'; // servidor AWS (antes ngrok)
         const limpiarUrlApi = (url) => String(url || '').trim().replace(/\/+$/, '');
-        // Kiosko de autoservicio (repositorio kiosko): se abre desde Conexiones → Kiosko. Si cambia su dirección,
+        // Kiosko de autoservicio (repositorio kiosko): se personaliza en Empresa → Kiosko y su pantalla de pedidos
+        // (KIOSKO_URL/pedidos) se abre desde Conexiones → Kiosko. Si cambia su dirección,
         // actualiza KIOSKO_POR_DEFECTO. Para probar otra sin tocar el código, abre la página una vez con
         // ?kiosko=https://otra-direccion: se guarda en este navegador y deja de usarse cuando KIOSKO_POR_DEFECTO cambie.
         const KIOSKO_POR_DEFECTO = 'https://kiosko-eta.vercel.app';
@@ -2418,9 +2703,26 @@
         // un evento con otro id todavía no llegó al servidor y se sube al volver a traer el calendario.
         let eventos = cargar('ana_eventos', []);            // [{ id, fecha: 'YYYY-MM-DD', titulo, origen: 'ana'|'manual', estado? }]
         let empresa = cargar('ana_empresa', {});            // { ...camposEmpresa, actualizado, enServidor }
-        // Configuración del kiosko de autoservicio: viaja dentro de la ficha (bloque 'kiosko'). enServidor: true si el
-        // servidor la guardó, false si todavía no conoce el bloque, null si aún no se ha enviado.
-        let kiosko = { pago: '', saludo: '', voz: '', actualizado: null, enServidor: null, ...cargar('ana_kiosko', {}) };
+        // Personalización del kiosko de autoservicio (Empresa → Kiosko). La guarda el propio kiosko, por cuenta; aquí queda
+        // una copia para pintar el formulario al abrir. pendiente: hay cambios de este navegador que no llegaron al kiosko.
+        const kpNeutro = () => ({
+            fondo: { tipo: 'degradado', color: '', color2: '', imagen: '', velo: 55 },
+            acento: '',
+            personaje: { tipo: 'orbe', color: '', tamano: 'normal', modelo: '' },
+            voz: { id: '', velocidad: 0 },
+            habla: { nombre: '', idioma: '', tono: '', trato: '', largo: 'breve', saludo: '', despedida: '', indicaciones: '' },
+            textos: { titulo: '', empezar: '', pago: '' },
+            actualizado: null
+        });
+        let kiosko = (() => {
+            const g = cargar('ana_kiosko', {}) || {};
+            if (g.personalizacion && typeof g.personalizacion === 'object') return { personalizacion: g.personalizacion, pendiente: !!g.pendiente, heredado: !!g.heredado };
+            // Copia de la versión anterior del panel ({ pago, saludo, voz }): se pasa al formato nuevo y se envía al kiosko al entrar
+            const p = kpNeutro(), limpio = (v) => String(v || '').trim();
+            p.textos.pago = limpio(g.pago); p.habla.saludo = limpio(g.saludo); p.voz.id = limpio(g.voz);
+            const hay = !!(p.textos.pago || p.habla.saludo || p.voz.id);
+            return { personalizacion: p, pendiente: hay, heredado: hay };
+        })();
         // Con login, el servidor guarda todo en el espacio de la cuenta (claveServidor) y el nombre de la empresa es solo
         // el que el usuario escribe en su ficha. Una cuenta unida a una empresa por el claim empieza con ese nombre.
         if (SESION && !empresa.nombre && !SESION.empresa.startsWith('cuenta_')) empresa.nombre = SESION.empresa;
@@ -2877,9 +3179,9 @@
         }
 
         // ==========================================
-        // EMPRESA: apartados (datos, asistente, subir, biblioteca)
+        // EMPRESA: apartados (datos, asistente, kiosko, subir, biblioteca)
         // ==========================================
-        const APARTADOS = ['perfil', 'asistente', 'subir', 'biblioteca'];
+        const APARTADOS = ['perfil', 'asistente', 'kiosko', 'subir', 'biblioteca'];
         let apartadoActivo = cargar('ana_empresa_apartado', 'perfil');
 
         function mostrarApartado(nombre) {
@@ -2890,6 +3192,7 @@
             document.querySelectorAll('#empresaNav .subnav-item').forEach((b) => b.classList.toggle('activa', b.dataset.apartado === nombre));
             guardar('ana_empresa_apartado', nombre);
             if (cambia) animarPieza($(`apartado-${nombre}`));
+            if (nombre === 'kiosko') { traerVocesKiosko(); renderDetalleKiosko(); } // la vista previa usa el nombre de la empresa y del asistente
         }
         $('empresaNav').addEventListener('click', (e) => {
             const btn = e.target.closest('[data-apartado]');
@@ -2969,8 +3272,7 @@
                     values: e.valores || '',
                     vision: e.vision || ''
                 },
-                socials: { instagram: e.instagram || '', facebook: e.facebook || '', linkedin: e.linkedin || '', whatsapp: e.whatsapp || '' },
-                kiosko: { pago: kiosko.pago || '', saludo: kiosko.saludo || '', voz: kiosko.voz || '' }
+                socials: { instagram: e.instagram || '', facebook: e.facebook || '', linkedin: e.linkedin || '', whatsapp: e.whatsapp || '' }
             };
         }
 
@@ -2990,7 +3292,6 @@
                 marcarServidor(res.status < 500);
                 if (!res.ok) throw new Error(`Error en /empresa: ${res.status}`);
                 empresa.enServidor = new Date().toISOString();
-                anotarKioskoEnServidor(await res.json().catch(() => null)); // ¿el servidor guardó el bloque del kiosko?
                 datosCambiaron();
             } catch (err) {
                 console.error('No se pudieron enviar los datos de la empresa:', err);
@@ -3029,11 +3330,6 @@
                     actualizado: ahora, enServidor: ahora
                 };
                 guardar('ana_empresa', empresa);
-                if (!kiosko.actualizado && d.kiosko && typeof d.kiosko === 'object') {
-                    kiosko = { ...kiosko, pago: texto(d.kiosko.pago), saludo: texto(d.kiosko.saludo), voz: texto(d.kiosko.voz), actualizado: ahora, enServidor: true };
-                    guardar('ana_kiosko', kiosko);
-                    renderKiosko();
-                }
                 if (!asistente.actualizado) {
                     const buscar = (mapa, valor) => Object.keys(mapa).find((k) => mapa[k].toLowerCase() === texto(valor).toLowerCase());
                     const cfg = { ...ASISTENTE_DEFECTO, nombre: texto(d.name) || ASISTENTE_DEFECTO.nombre, rol: texto(d.role),
@@ -5092,42 +5388,428 @@
         }
 
         // ==========================================
-        // KIOSKO DE AUTOSERVICIO (Conexiones → Kiosko)
-        // El kiosko es otra aplicación: la empresa lo abre en la pantalla de su local e inicia sesión con esta misma
-        // cuenta. Aquí se abre, se configura (bloque 'kiosko' de la ficha) y se ven sus pedidos (GET /kiosko/pedidos).
+        // KIOSKO DE AUTOSERVICIO
+        // El kiosko es otra aplicación (repositorio kiosko) que la empresa abre en su local con esta misma cuenta.
+        // El panel habla directo con ella (KIOSKO_URL + /api/panel/..., con el token de la sesión):
+        //   - Empresa → Kiosko: su personalización (fondo, personaje, voz, forma de hablar y textos).
+        //   - Conexiones → Kiosko: el enlace a su pantalla de pedidos (/pedidos) y lo vendido.
         // ==========================================
-        let pedidosKiosko = cargar('ana_kiosko_pedidos', null); // última respuesta de /kiosko/pedidos
-        let kioskoConPedidos = null;                            // false: el servidor todavía no tiene esa ruta (404)
+        const KIOSKO_PEDIDOS_URL = `${KIOSKO_URL}/pedidos`;
+
+        // Llamadas al kiosko: solo el token de la sesión. Si el kiosko no responde, el panel sigue funcionando.
+        async function kioskoFetch(ruta, opciones = {}) {
+            if (!SESION) throw new Error('Sin sesión');
+            await firebaseListo;
+            const usuario = firebaseAuth && firebaseAuth.currentUser;
+            if (!usuario) throw new Error('Sin sesión');
+            const headers = { Authorization: `Bearer ${await usuario.getIdToken()}` };
+            if (opciones.body) headers['Content-Type'] = 'application/json';
+            return fetch(`${KIOSKO_URL}${ruta}`, { ...opciones, headers });
+        }
+
+        // ---------- Empresa → Kiosko: personalización ----------
+        const clonar = (o) => JSON.parse(JSON.stringify(o));
+        // Rellena lo que falte: una copia guardada por una versión anterior puede no traer todos los campos.
+        function kpCompleta(p) {
+            const base = kpNeutro(), origen = p && typeof p === 'object' ? p : {};
+            Object.keys(base).forEach((k) => {
+                if (base[k] && typeof base[k] === 'object') Object.assign(base[k], origen[k] && typeof origen[k] === 'object' ? origen[k] : {});
+                else if (origen[k] !== undefined) base[k] = origen[k];
+            });
+            return base;
+        }
+        let kp = kpCompleta(kiosko.personalizacion);              // lo que se está editando
+        let kpGuardado = kiosko.pendiente ? null : clonar(kp);    // lo último que confirmó el kiosko
+        let kpImagen = { url: null, cambio: undefined };          // imagen de fondo: la que se ve y, si cambió, lo que hay que enviar (data URL o null)
+        let kpConexion = SESION ? 'cargando' : 'sin-sesion';      // cargando | ok | sin-sesion | antiguo | error
+        let kpVoces = null;                                       // { motor, voces, porDefecto } del kiosko
+        let kpGuardando = false;
+        const kpForm = $('kpForm');
+        const KP_VELOCIDAD_NORMAL = 1.15;
+        const KP_TAMANOS = { pequeno: 0.78, normal: 1, grande: 1.2 };
+
+        const kpTomar = (ruta) => { const [a, b] = ruta.split('.'); return b ? kp[a][b] : kp[a]; };
+        const kpPoner = (ruta, valor) => { const [a, b] = ruta.split('.'); if (b) kp[a][b] = valor; else kp[a] = valor; };
+        const kpComparable = (p) => { const c = clonar(p); delete c.actualizado; c.fondo.imagen = ''; return JSON.stringify(c); };
+        const kpHayCambios = () => kpImagen.cambio !== undefined || kpComparable(kp) !== kpComparable(kpGuardado || kpNeutro());
+
+        // Colores de la pantalla, calculados igual que en el kiosko (lib/personalizacion.ts, temaDe)
+        const kpRGB = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+        const kpHex = (c) => `#${c.map((x) => Math.round(Math.min(255, Math.max(0, x))).toString(16).padStart(2, '0')).join('')}`;
+        const kpMezcla = (a, b, cuanto) => a.map((x, i) => x + (b[i] - x) * cuanto);
+        function kpLuminancia(hex) {
+            const [r, g, b] = kpRGB(hex).map((v) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        }
+        function kpTema(p, urlImagen) {
+            const conImagen = p.fondo.tipo === 'imagen' && !!urlImagen;
+            const base = p.fondo.color || '#09090b';
+            const claro = conImagen ? p.fondo.velo < 25 && kpLuminancia(base) > 0.45 : kpLuminancia(base) > 0.45;
+            const rgbBase = kpRGB(base), rgbTexto = kpRGB(claro ? '#18181b' : '#f4f4f5');
+            const neutro = base === '#09090b' && !claro;
+            const hacia = (cuanto, delNeutro) => (neutro ? delNeutro : kpHex(kpMezcla(rgbBase, rgbTexto, cuanto)));
+            const acento = p.acento || (claro ? '#18181b' : '#fafafa');
+            const orbe = p.personaje.color || p.acento || (claro ? '#18181b' : '#f4f4f5');
+            const luz = p.fondo.color2 || hacia(0.07, '#17171a');
+            let escena;
+            if (conImagen) {
+                const velo = (p.fondo.velo / 100).toFixed(2), tinte = claro ? '255, 255, 255' : '0, 0, 0';
+                escena = `linear-gradient(rgba(${tinte}, ${velo}), rgba(${tinte}, ${velo})), url("${urlImagen}") center / cover no-repeat ${base}`;
+            } else if (p.fondo.tipo === 'color') {
+                escena = base;
+            } else {
+                const medio = neutro && !p.fondo.color2 ? '#0c0c0e' : kpHex(kpMezcla(kpRGB(luz), rgbBase, 0.72));
+                escena = `radial-gradient(90% 60% at 50% 38%, ${luz} 0%, ${medio} 55%, ${base} 100%)`;
+            }
+            return {
+                claro, base, luz, acento, orbe, escena,
+                sobre: kpLuminancia(acento) > 0.4 ? '#09090b' : '#fafafa',
+                texto: kpHex(rgbTexto), texto2: hacia(0.64, '#a1a1aa'), panel: hacia(0.065, '#18181b'), linea: hacia(0.17, '#2c2c31')
+            };
+        }
+
+        // Con qué habla el kiosko: lo propio del kiosko o, si está vacío, lo del asistente general
+        function kpHabla() {
+            const cfg = leerAsistenteForm();
+            const nombre = kp.habla.nombre || cfg.nombre || 'ANA';
+            const idioma = kp.habla.idioma || cfg.idioma || 'es';
+            const trato = kp.habla.trato || cfg.trato || 'tu';
+            const saludo = kp.habla.saludo || cfg.saludo || (idioma === 'en' ? `Hi, I'm ${nombre}. What can I get you?`
+                : idioma === 'pt' ? `Olá, sou ${nombre}. O que vai querer?`
+                : trato === 'usted' ? `Hola, soy ${nombre}. ¿Qué desea llevar?` : `Hola, soy ${nombre}. ¿Qué te gustaría llevar?`);
+            return { nombre, idioma, trato, saludo, tono: kp.habla.tono || NOMBRE_TONO[cfg.tono] || 'Profesional' };
+        }
+
+        function renderVistaKiosko() {
+            const t = kpTema(kp, kpImagen.url), habla = kpHabla(), pantalla = $('kpPantalla');
+            const vars = { '--kp-texto': t.texto, '--kp-texto-2': t.texto2, '--kp-panel': t.panel, '--kp-linea': t.linea, '--kp-acento': t.acento,
+                '--kp-sobre': t.sobre, '--kp-orbe': kpRGB(t.orbe).join(', '), '--kp-escala': KP_TAMANOS[kp.personaje.tamano] || 1 };
+            Object.entries(vars).forEach(([k, v]) => pantalla.style.setProperty(k, v));
+            pantalla.style.background = t.escena;
+            const nombreEmpresa = $('empNombre').value.trim() || empresa.nombre || 'Tu empresa';
+            $('kpPEmpresa').textContent = nombreEmpresa;
+            $('kpPNombre').textContent = habla.nombre;
+            $('kpPTitulo').textContent = kp.textos.titulo || nombreEmpresa;
+            $('kpPEmpezar').textContent = kp.textos.empezar || (habla.idioma === 'en' ? 'Tap to start' : habla.idioma === 'pt' ? 'Toque para começar' : 'Toca para empezar');
+            $('kpPSaludo').textContent = `«${habla.saludo}»`;
+            $('kpPPersonaje').innerHTML = kp.personaje.tipo === 'orbe' ? '<span class="kp-orbe"></span>'
+                : kp.personaje.tipo === 'avatar' ? `<div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0;">
+                        <svg class="kp-figura" viewBox="0 0 64 120" fill="currentColor" aria-hidden="true"><circle cx="32" cy="20" r="15"/><path d="M14 48c0-7 6-11 18-11s18 4 18 11l3 34c0 3-4 4-5 1l-4-22v52c0 5-8 5-8 0V84h-8v29c0 5-8 5-8 0V61l-4 22c-1 3-5 2-5-1l3-34z"/></svg>
+                        <span class="kp-figura-nota">${kp.personaje.modelo ? 'Tu personaje 3D' : 'Personaje 3D incluido'}</span></div>`
+                : '';
+            const voz = kp.voz.id ? ((kpVoces && kpVoces.voces.find((v) => v.id === kp.voz.id)) || {}).nombre || 'Voz propia' : 'Voz original';
+            const chips = [
+                { degradado: 'Fondo degradado', color: 'Fondo liso', imagen: kpImagen.url ? 'Fondo con imagen' : 'Falta elegir la imagen' }[kp.fondo.tipo],
+                { orbe: 'Orbe', avatar: 'Personaje 3D', ninguno: 'Sin personaje' }[kp.personaje.tipo],
+                voz + (kp.voz.velocidad ? ` · ${kp.voz.velocidad < 1.05 ? 'pausada' : kp.voz.velocidad > 1.15 ? 'rápida' : 'normal'}` : ''),
+                habla.tono, habla.trato === 'usted' ? 'Trata de usted' : 'Trata de tú', NOMBRE_IDIOMA[habla.idioma],
+                kp.habla.largo === 'normal' ? 'Con más detalle' : 'Frases breves'
+            ];
+            if (kp.habla.despedida) chips.push('Con despedida');
+            if (kp.habla.indicaciones) chips.push('Con indicaciones propias');
+            if (kp.textos.pago) chips.push('Con datos de pago');
+            $('kpChips').innerHTML = chips.filter(Boolean).map((c) => `<span class="etiqueta-chip">${escaparHtml(c)}</span>`).join('');
+        }
+
+        function renderEstadoKiosko() {
+            const pendiente = kpHayCambios();
+            document.querySelector('[data-pendiente="kiosko"]').classList.toggle('hidden', !pendiente);
+            const estado = $('kpEstado');
+            estado.classList.toggle('pendiente', pendiente);
+            estado.textContent = pendiente ? 'Cambios sin guardar'
+                : kpConexion === 'cargando' ? 'Leyendo lo guardado en el kiosko...'
+                : kp.actualizado ? `Guardado en el kiosko ${horaCorta(kp.actualizado)}` : 'El kiosko está como viene de fábrica';
+            const aviso = $('kpAviso');
+            const texto = {
+                'sin-sesion': 'Inicia sesión con la cuenta de tu empresa para personalizar el kiosko.',
+                antiguo: 'El kiosko todavía no admite la personalización desde el panel. Podrás guardarla cuando se publique su nueva versión.',
+                error: 'El kiosko no respondió, o su versión publicada todavía no admite la personalización desde el panel. Puedes preparar los cambios aquí; se guardan cuando el kiosko responda.'
+            }[kpConexion];
+            aviso.classList.toggle('hidden', !texto);
+            aviso.textContent = texto || '';
+            $('kpGuardar').disabled = kpGuardando || kpConexion === 'sin-sesion';
+        }
+
+        // Pone en pantalla lo que no sale directo de los campos: colores, controles que dependen de otros y la vista previa
+        function renderDetalleKiosko() {
+            const t = kpTema(kp, kpImagen.url);
+            const efectivo = { 'fondo.color': t.base, 'fondo.color2': t.luz, acento: t.acento, 'personaje.color': t.orbe };
+            kpForm.querySelectorAll('[data-color]').forEach((caja) => {
+                const valor = kpTomar(caja.dataset.color);
+                caja.classList.toggle('auto', !valor);
+                caja.querySelector('input').value = valor || efectivo[caja.dataset.color];
+                caja.querySelector('.color-valor').textContent = valor ? valor.toUpperCase() : caja.querySelector('[data-color-auto]').textContent;
+            });
+            kpForm.querySelectorAll('[data-kp-ver]').forEach((el) => {
+                const [ruta, valores] = el.dataset.kpVer.split('=');
+                el.classList.toggle('hidden', !valores.split(',').includes(kpTomar(ruta)));
+            });
+            $('kpVeloValor').textContent = `${kp.fondo.velo} %`;
+            $('kpVelocidad').value = kp.voz.velocidad || KP_VELOCIDAD_NORMAL;
+            $('kpVelocidadValor').textContent = kp.voz.velocidad ? `${Math.round((kp.voz.velocidad / KP_VELOCIDAD_NORMAL) * 100)} %` : 'Original';
+            $('kpVelocidadAuto').style.visibility = kp.voz.velocidad ? 'visible' : 'hidden';
+            $('kpMiniatura').style.backgroundImage = kpImagen.url ? `url("${kpImagen.url}")` : '';
+            $('kpMiniatura').classList.toggle('con', !!kpImagen.url);
+            $('kpQuitarImagen').classList.toggle('hidden', !kpImagen.url);
+            $('kpSubirImagen').textContent = kpImagen.url ? 'Cambiar imagen' : 'Elegir imagen';
+            const cfg = leerAsistenteForm();
+            $('kpNombre').placeholder = `Igual que el asistente (${cfg.nombre || 'ANA'})`;
+            $('kpSaludo').placeholder = cfg.saludo ? `Igual que el asistente: ${cfg.saludo}` : 'Si lo dejas vacío, saluda con su nombre';
+            $('kpTitulo').placeholder = `Si lo dejas vacío: ${$('empNombre').value.trim() || empresa.nombre || 'el nombre de tu empresa'}`;
+            renderVistaKiosko();
+            renderEstadoKiosko();
+        }
+
+        function renderVocesKiosko() {
+            const lista = $('kpVozLista'), voces = kpVoces ? kpVoces.voces : [];
+            lista.innerHTML = '<option value="">La voz original del kiosko</option>'
+                + voces.map((v) => `<option value="${escaparHtml(v.id)}">${escaparHtml(v.nombre)}${v.detalle ? ` · ${escaparHtml(v.detalle)}` : ''}</option>`).join('')
+                + '<option value="__otra">Otra (pegar el ID de la voz)</option>';
+            const conocida = !kp.voz.id || voces.some((v) => v.id === kp.voz.id);
+            lista.value = conocida ? kp.voz.id : '__otra';
+            $('kpVozIdCaja').classList.toggle('hidden', lista.value !== '__otra');
+            $('kpVozNota').textContent = !kpVoces ? 'La voz se oye en el kiosko. Con «Escuchar» pruebas cómo suena el saludo.'
+                : kpVoces.motor === 'elevenlabs' ? 'Voces de ElevenLabs disponibles en tu kiosko. Con «Escuchar» pruebas cómo suena el saludo.'
+                : 'Este kiosko habla con la voz del equipo donde se abre: la velocidad sí se aplica; la voz elegida se usará cuando el kiosko tenga ElevenLabs.';
+        }
+
+        // Lleva todo lo guardado en `kp` a los campos (al cargar, al restablecer)
+        function renderKioskoPersonal() {
+            $('kpAbrir').href = KIOSKO_URL;
+            kpForm.querySelectorAll('[data-kp]').forEach((c) => {
+                const valor = kpTomar(c.dataset.kp);
+                if (c.type === 'radio') c.checked = c.value === valor;
+                else c.value = valor;
+            });
+            renderVocesKiosko();
+            renderDetalleKiosko();
+        }
+
+        function tomarKioskoDelForm() {
+            kpForm.querySelectorAll('[data-kp]').forEach((c) => {
+                if (c.type === 'radio') { if (c.checked) kpPoner(c.dataset.kp, c.value); }
+                else if (c.type === 'range') kpPoner(c.dataset.kp, Number(c.value));
+                else kpPoner(c.dataset.kp, c.value.trim());
+            });
+        }
+
+        kpForm.addEventListener('input', (e) => {
+            const caja = e.target.closest('[data-color]');
+            if (caja) kpPoner(caja.dataset.color, e.target.value.toLowerCase());
+            else if (e.target.id === 'kpVelocidad') kp.voz.velocidad = Number(e.target.value);
+            else if (e.target.id === 'kpVozLista') {
+                const otra = e.target.value === '__otra';
+                $('kpVozId').value = otra ? '' : e.target.value;
+                $('kpVozIdCaja').classList.toggle('hidden', !otra);
+                if (otra) $('kpVozId').focus();
+            }
+            tomarKioskoDelForm();
+            renderDetalleKiosko();
+        });
+        kpForm.addEventListener('click', (e) => {
+            const auto = e.target.closest('[data-color-auto]');
+            if (!auto) return;
+            kpPoner(auto.closest('[data-color]').dataset.color, '');
+            renderDetalleKiosko();
+        });
+        $('kpVelocidadAuto').addEventListener('click', () => { kp.voz.velocidad = 0; renderDetalleKiosko(); });
+
+        // Imagen de fondo: se reduce en el navegador para que pese poco y cargue rápido en el kiosko
+        const KP_MAX_BYTES_IMAGEN = 1400000;
+        function reducirImagen(archivo) {
+            return new Promise((resolver, rechazar) => {
+                const url = URL.createObjectURL(archivo), img = new Image();
+                img.onload = () => {
+                    URL.revokeObjectURL(url);
+                    const escala = Math.min(1, 1920 / Math.max(img.naturalWidth, img.naturalHeight));
+                    const lienzo = document.createElement('canvas');
+                    lienzo.width = Math.max(1, Math.round(img.naturalWidth * escala));
+                    lienzo.height = Math.max(1, Math.round(img.naturalHeight * escala));
+                    lienzo.getContext('2d').drawImage(img, 0, 0, lienzo.width, lienzo.height);
+                    for (const calidad of [0.86, 0.76, 0.64, 0.5, 0.38]) {
+                        const dataUrl = lienzo.toDataURL('image/jpeg', calidad);
+                        if ((dataUrl.length - 23) * 0.75 <= KP_MAX_BYTES_IMAGEN) return resolver(dataUrl);
+                    }
+                    rechazar(new Error('La imagen pesa demasiado'));
+                };
+                img.onerror = () => { URL.revokeObjectURL(url); rechazar(new Error('No es una imagen')); };
+                img.src = url;
+            });
+        }
+        $('kpSubirImagen').addEventListener('click', () => $('kpArchivoImagen').click());
+        $('kpArchivoImagen').addEventListener('change', async (e) => {
+            const archivo = e.target.files[0];
+            e.target.value = '';
+            if (!archivo) return;
+            try {
+                const dataUrl = await reducirImagen(archivo);
+                kpImagen = { url: dataUrl, cambio: dataUrl };
+                kpForm.querySelector('input[name="kpFondoTipo"][value="imagen"]').checked = true;
+                tomarKioskoDelForm();
+                renderDetalleKiosko();
+            } catch (err) {
+                notificar('alerta', 'No se pudo usar esa imagen. Prueba con un JPG, PNG o WebP más liviano.');
+            }
+        });
+        $('kpQuitarImagen').addEventListener('click', () => {
+            kpImagen = { url: null, cambio: kpGuardado && kpGuardado.fondo.imagen ? null : undefined };
+            renderDetalleKiosko();
+        });
+
+        // Escuchar: el saludo con la voz y la velocidad elegidas (aunque todavía no se hayan guardado)
+        let kpAudio = null;
+        $('kpEscuchar').addEventListener('click', async () => {
+            const boton = $('kpEscuchar'), habla = kpHabla();
+            if (kpAudio) { kpAudio.pause(); kpAudio = null; }
+            if (window.speechSynthesis) speechSynthesis.cancel();
+            const conVozDelEquipo = () => {
+                if (!window.speechSynthesis) { notificar('alerta', 'Este navegador no puede reproducir la muestra de voz.'); return; }
+                const u = new SpeechSynthesisUtterance(habla.saludo);
+                u.lang = { es: 'es-ES', en: 'en-US', pt: 'pt-BR' }[habla.idioma] || 'es-ES';
+                u.rate = Math.min(1.6, Math.max(0.6, 1.08 * ((kp.voz.velocidad || KP_VELOCIDAD_NORMAL) / KP_VELOCIDAD_NORMAL)));
+                speechSynthesis.speak(u);
+            };
+            if (!SESION || (kpVoces && kpVoces.motor !== 'elevenlabs')) { conVozDelEquipo(); return; }
+            boton.disabled = true;
+            try {
+                const cuerpo = { texto: habla.saludo.slice(0, 220), voz: kp.voz };
+                if (habla.idioma !== 'auto') cuerpo.idioma = habla.idioma;
+                const res = await kioskoFetch('/api/panel/voz', { method: 'POST', body: JSON.stringify(cuerpo) });
+                if (res.status === 503 || res.status === 404) conVozDelEquipo(); // el kiosko no tiene ElevenLabs (o es una versión anterior)
+                else if (!res.ok) notificar('alerta', ((await res.json().catch(() => null)) || {}).error || 'No se pudo generar la muestra de voz.');
+                else {
+                    kpAudio = new Audio(URL.createObjectURL(await res.blob()));
+                    await kpAudio.play();
+                }
+            } catch (err) {
+                console.error('No se pudo reproducir la muestra de voz:', err);
+                conVozDelEquipo();
+            }
+            boton.disabled = false;
+        });
+
+        function recordarKiosko(pendiente) {
+            kiosko = { personalizacion: clonar(kp), pendiente: !!pendiente, heredado: !!pendiente && !!kiosko.heredado };
+            guardar('ana_kiosko', kiosko);
+        }
+
+        async function guardarKiosko(silencioso = false) {
+            if (kpGuardando) return false;
+            tomarKioskoDelForm();
+            if (kp.fondo.tipo === 'imagen' && !kpImagen.url) {
+                notificar('alerta', 'Elige la imagen de fondo o cambia el tipo de fondo antes de guardar.');
+                return false;
+            }
+            if (!SESION) { notificar('alerta', 'Inicia sesión con la cuenta de tu empresa para guardar la personalización del kiosko.'); return false; }
+            kpGuardando = true;
+            renderEstadoKiosko();
+            let ok = false, mensaje = '';
+            try {
+                const cuerpo = { personalizacion: kp };
+                if (kpImagen.cambio !== undefined) cuerpo.imagenFondo = kpImagen.cambio;
+                const res = await kioskoFetch('/api/panel/personalizacion', { method: 'PUT', body: JSON.stringify(cuerpo) });
+                const data = await res.json().catch(() => null);
+                if (res.ok && data && data.personalizacion) {
+                    kp = kpCompleta(data.personalizacion);
+                    kpGuardado = clonar(kp);
+                    kpImagen.cambio = undefined;
+                    kpConexion = 'ok';
+                    ok = true;
+                } else {
+                    if (res.status === 404) kpConexion = 'antiguo';
+                    mensaje = res.status === 404 ? 'El kiosko todavía no admite la personalización desde el panel.'
+                        : res.status === 401 ? 'El kiosko no reconoció tu sesión. Cierra sesión, vuelve a entrar e inténtalo de nuevo.'
+                        : (data && data.error) || 'El kiosko no pudo guardar los cambios.';
+                }
+            } catch (err) {
+                console.error('No se pudo guardar la personalización del kiosko:', err);
+                kpConexion = 'error';
+                mensaje = 'No se pudo conectar con el kiosko.';
+            }
+            kpGuardando = false;
+            recordarKiosko(!ok);
+            if (ok) renderKioskoPersonal(); else renderEstadoKiosko();
+            if (!silencioso || !ok) notificar(ok ? 'ok' : 'alerta', ok ? 'Kiosko guardado. La pantalla de tu local se actualiza sola en menos de un minuto.'
+                : `${mensaje} Los cambios quedan en este navegador para que los guardes después.`);
+            return ok;
+        }
+        kpForm.addEventListener('submit', (e) => { e.preventDefault(); guardarKiosko(); });
+        $('kpRestablecer').addEventListener('click', () => {
+            kp = kpNeutro();
+            kpImagen = { url: null, cambio: kpGuardado && kpGuardado.fondo.imagen ? null : undefined };
+            renderKioskoPersonal();
+            notificar('info', 'Kiosko como viene de fábrica. Pulsa «Guardar kiosko» para aplicarlo.');
+        });
+        // El nombre de la empresa y del asistente salen en la vista previa del kiosko
+        [empresaForm, asistenteForm].forEach((f) => f.addEventListener('input', () => { if (apartadoActivo === 'kiosko') renderDetalleKiosko(); }));
+
+        async function traerVocesKiosko() {
+            if (kpVoces || !SESION) return;
+            try {
+                const res = await kioskoFetch('/api/panel/voces');
+                if (!res.ok) return;
+                const data = await res.json();
+                kpVoces = { motor: data.motor, voces: Array.isArray(data.voces) ? data.voces : [], porDefecto: data.porDefecto || null };
+                renderVocesKiosko();
+                renderVistaKiosko();
+            } catch (err) {
+                console.error('No se pudieron traer las voces del kiosko:', err);
+            }
+        }
+
+        // Al abrir el panel: lo guardado en el kiosko manda, salvo que aquí haya cambios que no se pudieron enviar
+        async function traerPersonalizacionKiosko() {
+            if (!SESION) return;
+            try {
+                const res = await kioskoFetch('/api/panel/personalizacion?imagen=1');
+                if (res.status === 404) { kpConexion = 'antiguo'; renderEstadoKiosko(); return; }
+                if (!res.ok) throw new Error(`El kiosko respondió ${res.status}`);
+                const data = await res.json();
+                const delKiosko = kpCompleta(data.personalizacion);
+                kpConexion = 'ok';
+                kpGuardado = clonar(delKiosko);
+                if (kiosko.heredado) {
+                    // Lo configurado con la versión anterior del panel (pago, saludo y voz) nunca llegó al kiosko: se envía ahora.
+                    // Si el kiosko ya tiene su propia personalización, manda la del kiosko.
+                    if (!delKiosko.actualizado) { await guardarKiosko(true); return; }
+                    kiosko.pendiente = false;
+                }
+                if (kiosko.pendiente) {
+                    // Cambios de este navegador que no llegaron: siguen en el formulario, sin guardar
+                    if (data.imagenFondo && kpImagen.cambio === undefined) kpImagen.url = data.imagenFondo;
+                    renderKioskoPersonal();
+                    return;
+                }
+                kp = delKiosko;
+                kpImagen = { url: data.imagenFondo || null, cambio: undefined };
+                recordarKiosko(false);
+                renderKioskoPersonal();
+            } catch (err) {
+                console.error('No se pudo leer la personalización del kiosko:', err);
+                kpConexion = 'error';
+                renderEstadoKiosko();
+            }
+        }
+
+        // ---------- Conexiones → Kiosko: pantalla de pedidos y lo vendido ----------
+        let pedidosKiosko = cargar('ana_kiosko_pedidos', null); // última respuesta de /api/panel/pedidos
+        let kioskoConPedidos = null;                            // false: el kiosko todavía no tiene esa ruta (404)
+        let kioskoSinRespuesta = false;                         // la última consulta de pedidos no llegó al kiosko
         let kioskoTimer = null;
         const KIOSKO_INTERVALO_MS = 60000;
+        const ESTADO_PEDIDO = { confirmado: 'En preparación', listo: 'Listo para retirar', entregado: 'Entregado' };
 
         const dineroKiosko = (lista) => (Array.isArray(lista) && lista.length
             ? lista.map((t) => `${mostrarNumero(Number(t.monto) || 0)}${t.moneda ? ` ${t.moneda}` : ''}`).join(' + ') : '0');
         const lineaKiosko = (l) => `${mostrarNumero(Number(l.cantidad) || 0)}${l.unidad ? ` ${l.unidad}` : ''} ${l.nombre || ''}`.trim();
 
-        // ¿El servidor guardó el bloque 'kiosko'? Se sabe por la ficha que devuelve al guardarla.
-        function anotarKioskoEnServidor(fichaGuardada) {
-            if (!fichaGuardada || typeof fichaGuardada !== 'object') return;
-            kiosko.enServidor = !!(fichaGuardada.kiosko && typeof fichaGuardada.kiosko === 'object');
-            guardar('ana_kiosko', kiosko);
-            renderKiosko();
-        }
-
         function renderKiosko() {
-            $('kioskoAbrir').href = KIOSKO_URL;
-            if (document.activeElement !== $('kioskoPago')) $('kioskoPago').value = kiosko.pago || '';
-            if (document.activeElement !== $('kioskoSaludo')) $('kioskoSaludo').value = kiosko.saludo || '';
-            if (document.activeElement !== $('kioskoVoz')) $('kioskoVoz').value = kiosko.voz || '';
-            $('kioskoNota').textContent = kiosko.enServidor === false
-                ? 'Guardado en este navegador. El servidor todavía no admite esta configuración: llegará al kiosko cuando se actualice.'
-                : kiosko.enServidor ? 'Guardado en el servidor.'
-                : 'Lo que escribas aquí personaliza el kiosko de tu empresa.';
-
+            $('kioskoAbrir').href = KIOSKO_PEDIDOS_URL;
             const estado = $('kioskoEstado'), kpis = $('kioskoKpis'), feed = $('kioskoPedidos');
             const poner = (clase, texto) => { estado.className = `pill ${clase}`; estado.innerHTML = `<span class="punto"></span>${escaparHtml(texto)}`; };
             if (kioskoConPedidos === false) {
                 poner('off', 'Pedidos no disponibles');
-                kpis.innerHTML = '<div class="vacio" style="grid-column: 1 / -1;">El servidor todavía no registra los pedidos del kiosko. Cuando se actualice, aparecerán aquí.</div>';
+                kpis.innerHTML = '<div class="vacio" style="grid-column: 1 / -1;">El kiosko todavía no comparte sus pedidos con el panel. Cuando se publique su nueva versión, aparecerán aquí.</div>';
                 feed.innerHTML = '';
                 $('kioskoActualizado').textContent = '';
                 return;
@@ -5135,13 +5817,16 @@
             const data = pedidosKiosko;
             if (!data) {
                 poner('off', 'Sin pedidos');
-                kpis.innerHTML = '<div class="vacio" style="grid-column: 1 / -1;">Todavía no hay pedidos del kiosko.</div>';
+                kpis.innerHTML = `<div class="vacio" style="grid-column: 1 / -1;">${kioskoSinRespuesta
+                    ? 'No se pudieron leer los pedidos: el kiosko no respondió o su versión publicada todavía no los comparte con el panel.'
+                    : 'Todavía no hay pedidos del kiosko.'}</div>`;
                 feed.innerHTML = '';
                 $('kioskoActualizado').textContent = '';
                 return;
             }
             const hoy = data.hoy || {};
             const lista = Array.isArray(data.pedidos) ? data.pedidos : [];
+            const enCurso = lista.filter((p) => p.estado === 'confirmado' || p.estado === 'listo').length;
             poner(hoy.pedidos ? 'on' : 'off', hoy.pedidos ? 'Con pedidos hoy' : lista.length ? 'Sin pedidos hoy' : 'Sin pedidos');
             $('kioskoActualizado').textContent = data.actualizado ? `Actualizado ${horaCorta(data.actualizado)}` : '';
             const masVendido = (hoy.mas_vendidos || [])[0];
@@ -5160,30 +5845,33 @@
                 <div class="evento">
                     <span class="evento-hora">${p.fecha ? horaCorta(p.fecha) : ''}</span>
                     <div class="min-w-0">
-                        <div class="evento-titulo truncate">${escaparHtml(p.numero || 'Pedido')} · ${escaparHtml(dineroKiosko(p.totales))}</div>
+                        <div class="evento-titulo truncate">${escaparHtml(p.numero || 'Pedido')} · ${escaparHtml(dineroKiosko(p.totales))}${ESTADO_PEDIDO[p.estado] ? `<span class="estado-pedido ${p.estado === 'listo' ? 'listo' : ''}">${ESTADO_PEDIDO[p.estado]}</span>` : ''}</div>
                         <div class="evento-texto">${escaparHtml((Array.isArray(p.lineas) ? p.lineas : []).map(lineaKiosko).join(', '))}</div>
                     </div>
-                </div>`).join('') : '<div class="ayuda" style="padding: 0.3rem 0;">Aquí aparecerán los pedidos que se confirmen en el kiosko.</div>';
+                </div>`).join('') + (enCurso ? `<div class="ayuda" style="padding: 0.3rem 0;">${enCurso === 1 ? 'Hay 1 pedido por entregar' : `Hay ${enCurso} pedidos por entregar`}: se atienden en la pantalla de pedidos.</div>` : '')
+                : '<div class="ayuda" style="padding: 0.3rem 0;">Aquí aparecerán los pedidos que se confirmen en el kiosko.</div>';
         }
 
         async function cargarPedidosKiosko(manual = false) {
-            if (!SESION || !claveServidor()) { if (manual) notificar('info', 'Inicia sesión para ver los pedidos del kiosko.'); return; }
+            if (!SESION) { if (manual) notificar('info', 'Inicia sesión para ver los pedidos del kiosko.'); return; }
             try {
-                const res = await apiFetch(`${API_RAIZ}/kiosko/pedidos/${encodeURIComponent(claveServidor())}?limite=20`);
-                marcarServidor(res.status < 500); // cualquier respuesta legible (incluso 404) viene del servidor
+                const hoy = new Date();
+                hoy.setHours(0, 0, 0, 0); // "hoy" es el día de quien mira el panel
+                const res = await kioskoFetch(`/api/panel/pedidos?desde=${encodeURIComponent(hoy.toISOString())}&limite=20`);
                 if (res.status === 404) {
-                    // El servidor todavía no tiene esta ruta: se deja de preguntar (se reintenta al recargar o con el botón)
+                    // Este kiosko todavía no tiene la ruta: se deja de preguntar (se reintenta al recargar o con el botón)
                     kioskoConPedidos = false;
                     if (kioskoTimer) { clearInterval(kioskoTimer); kioskoTimer = null; }
                     renderKiosko();
-                    if (manual) notificar('info', 'El servidor todavía no registra los pedidos del kiosko.');
+                    if (manual) notificar('info', 'El kiosko todavía no comparte sus pedidos con el panel.');
                     return;
                 }
-                if (!res.ok) throw new Error(`Error en /kiosko/pedidos: ${res.status}`);
+                if (!res.ok) throw new Error(`Error en /api/panel/pedidos: ${res.status}`);
                 const data = await res.json();
                 data.actualizado = new Date().toISOString();
                 const antes = pedidosKiosko && Array.isArray(pedidosKiosko.pedidos) ? new Set(pedidosKiosko.pedidos.map((p) => p.id || p.numero)) : null;
                 kioskoConPedidos = true;
+                kioskoSinRespuesta = false;
                 pedidosKiosko = data;
                 guardar('ana_kiosko_pedidos', data);
                 // Pedidos que no se habían visto: aviso, y las existencias del inventario se ponen al día
@@ -5196,34 +5884,22 @@
                 renderKiosko();
             } catch (err) {
                 console.error('No se pudieron cargar los pedidos del kiosko:', err);
-                if (err instanceof TypeError) marcarServidor(false);
-                if (manual) notificar('error', 'No se pudo conectar con el servidor para traer los pedidos del kiosko.');
+                kioskoSinRespuesta = true;
+                renderKiosko();
+                if (manual) notificar('error', 'No se pudo conectar con el kiosko para traer sus pedidos.');
             }
         }
 
         $('kioskoRefrescar').addEventListener('click', () => cargarPedidosKiosko(true));
         $('kioskoCopiar').addEventListener('click', async () => {
             try {
-                await copiarTexto(KIOSKO_URL);
-                notificar('info', 'Enlace del kiosko copiado. Ábrelo en la pantalla de tu local.');
+                await copiarTexto(KIOSKO_PEDIDOS_URL);
+                notificar('info', 'Enlace de la pantalla de pedidos copiado. Ábrelo en la pantalla de tu cocina o mostrador.');
             } catch (_) {
-                notificar('alerta', 'No se pudo copiar el enlace del kiosko. Inténtalo de nuevo.');
+                notificar('alerta', 'No se pudo copiar el enlace. Inténtalo de nuevo.');
             }
         });
-        $('kioskoForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            kiosko = { ...kiosko, pago: $('kioskoPago').value.trim(), saludo: $('kioskoSaludo').value.trim(), voz: $('kioskoVoz').value.trim(), actualizado: new Date().toISOString(), enServidor: null };
-            guardar('ana_kiosko', kiosko);
-            renderKiosko();
-            if (!empresa.nombre) {
-                notificar('alerta', 'Se guardó en este navegador. Para enviarlo al servidor, guarda primero el nombre de tu empresa en la pestaña Empresa.');
-                return;
-            }
-            $('kioskoGuardar').disabled = true;
-            const ok = await enviarEmpresaAlServidor(); // el bloque viaja dentro de la ficha de la empresa
-            $('kioskoGuardar').disabled = false;
-            notificar(ok ? 'ok' : 'alerta', ok ? 'Configuración del kiosko guardada.' : 'Se guardó en este navegador, pero no llegó al servidor. Inténtalo de nuevo cuando el servidor esté activo.');
-        });
+        $('kioskoPersonalizar').addEventListener('click', () => { mostrarPestana('empresa'); mostrarApartado('kiosko'); });
 
         // ==========================================
         // LOGIN DE LAS EMPRESAS
@@ -5707,6 +6383,7 @@
         mostrarVistaInv(vistaInv);
         CANALES.forEach(renderCanal);
         renderKiosko();
+        renderKioskoPersonal();
         if (SESION) {
             $('cerrarSesion').classList.remove('hidden');
             $('cerrarSesion').title = `Cerrar sesión (${SESION.correo})`;
@@ -5728,7 +6405,8 @@
             refrescarCanales();
             metricsTimer = setInterval(refrescarCanales, METRICS_INTERVALO_MS);
             if (SESION) {
-                // Kiosko: sus pedidos, y las existencias que haya descontado en el inventario
+                // Kiosko: su personalización, sus pedidos y las existencias que haya descontado en el inventario
+                traerPersonalizacionKiosko();
                 cargarPedidosKiosko();
                 kioskoTimer = setInterval(() => { if (!document.hidden) cargarPedidosKiosko(); }, KIOSKO_INTERVALO_MS);
                 setTimeout(ponerExistenciasAlDia, 1500);
